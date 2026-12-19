@@ -1,0 +1,484 @@
+# Nachtglas – a dark, calm Home Assistant theme with one accent colour.
+#
+# How this file is organised (colours are maintained in ONE place):
+#   &base          values shared by every variant and both modes
+#   &dark          dark surfaces, text and status colours
+#   &light         light surfaces, text and status colours
+#   &solid-… / &glass-…   card surface of the normal and the Plus variants
+#   &blue-dark …   one small block per accent colour and mode
+#   &plus …        optional card-mod styles (ignored when card-mod is not installed)
+# The anchors are defined in the first theme that uses them and reused below with "<<".
+# Never repeat a key that a merged block already contains: Home Assistant logs a warning for it.
+#
+# To change an accent, edit only its two small blocks (…-dark / …-light).
+# Every other accent-dependent value refers to var(--primary-color).
+
+Nachtglas:
+  <<: &base
+    # --- Fonts: local only. The first installed font wins, Roboto ships with Home Assistant.
+    ha-font-family-body: "Inter, Roboto, Noto, system-ui, sans-serif"
+    ha-font-family-heading: "'Space Grotesk', Inter, Roboto, Noto, system-ui, sans-serif"
+    ha-font-family-longform: "Inter, Roboto, Noto, system-ui, sans-serif"
+    ha-font-family-code: "'JetBrains Mono', ui-monospace, Consolas, Menlo, monospace"
+    ha-card-header-font-family: "var(--ha-font-family-heading)"
+
+    # --- Accent: everything follows primary-color
+    accent-color: "var(--primary-color)"
+    rgb-accent-color: "var(--rgb-primary-color)"
+    text-accent-color: "var(--text-primary-color)"
+    state-icon-color: "var(--secondary-text-color)"
+    ha-color-focus: "var(--primary-color)"
+    ha-color-text-link: "var(--primary-color)"
+    ha-color-border-primary-loud: "var(--primary-color)"
+    ha-color-border-primary-normal: "rgba(var(--rgb-primary-color), 0.55)"
+    ha-color-border-primary-quiet: "rgba(var(--rgb-primary-color), 0.30)"
+    ha-color-fill-primary-loud-resting: "var(--primary-color)"
+    ha-color-fill-primary-loud-hover: "var(--nachtglas-accent-hover)"
+    ha-color-fill-primary-loud-active: "var(--primary-color)"
+    ha-color-fill-primary-normal-resting: "rgba(var(--rgb-primary-color), 0.14)"
+    ha-color-fill-primary-normal-hover: "rgba(var(--rgb-primary-color), 0.22)"
+    ha-color-fill-primary-normal-active: "rgba(var(--rgb-primary-color), 0.18)"
+    ha-color-fill-primary-quiet-resting: "rgba(var(--rgb-primary-color), 0.08)"
+    ha-color-fill-primary-quiet-hover: "rgba(var(--rgb-primary-color), 0.14)"
+    ha-color-fill-primary-quiet-active: "rgba(var(--rgb-primary-color), 0.11)"
+    ha-color-on-primary-loud: "var(--text-primary-color)"
+    ha-color-on-primary-normal: "var(--primary-color)"
+    ha-color-on-primary-quiet: "var(--primary-color)"
+
+    # --- Status fills (buttons, alerts)
+    ha-color-fill-success-loud-resting: "var(--success-color)"
+    ha-color-fill-success-loud-hover: "var(--success-color)"
+    ha-color-fill-success-loud-active: "var(--success-color)"
+    ha-color-on-success-loud: "var(--nachtglas-on-status)"
+    ha-color-on-success-normal: "var(--success-color)"
+    ha-color-on-success-quiet: "var(--success-color)"
+    ha-color-fill-warning-loud-resting: "var(--warning-color)"
+    ha-color-fill-warning-loud-hover: "var(--warning-color)"
+    ha-color-fill-warning-loud-active: "var(--warning-color)"
+    ha-color-on-warning-loud: "var(--nachtglas-on-status)"
+    ha-color-on-warning-normal: "var(--warning-color)"
+    ha-color-on-warning-quiet: "var(--warning-color)"
+    ha-color-fill-danger-loud-resting: "var(--error-color)"
+    ha-color-fill-danger-loud-hover: "var(--error-color)"
+    ha-color-fill-danger-loud-active: "var(--error-color)"
+    ha-color-on-danger-loud: "var(--nachtglas-on-status)"
+    ha-color-on-danger-normal: "var(--error-color)"
+    ha-color-on-danger-quiet: "var(--error-color)"
+
+    # --- Shapes
+    ha-card-border-radius: "10px"
+    ha-card-border-width: "1px"
+    ha-dialog-border-radius: "14px"
+    ha-bottom-sheet-border-radius: "14px"
+    ha-tooltip-border-radius: "6px"
+
+    # --- Header and sidebar
+    app-header-border-bottom: "1px solid var(--divider-color)"
+    app-header-selection-bar-color: "var(--primary-color)"
+    app-header-edit-text-color: "var(--primary-text-color)"
+    sidebar-text-color: "var(--primary-text-color)"
+    sidebar-icon-color: "var(--secondary-text-color)"
+    sidebar-selected-text-color: "var(--primary-color)"
+    sidebar-selected-icon-color: "var(--primary-color)"
+    sidebar-menu-button-text-color: "var(--primary-text-color)"
+
+    # --- Switches and sliders
+    ha-switch-checked-background-color: "rgba(var(--rgb-primary-color), 0.35)"
+    ha-switch-checked-background-color-hover: "rgba(var(--rgb-primary-color), 0.45)"
+    ha-switch-checked-border-color: "var(--primary-color)"
+    ha-switch-checked-border-color-hover: "var(--primary-color)"
+    ha-switch-checked-thumb-background-color: "var(--primary-color)"
+    ha-switch-checked-thumb-background-color-hover: "var(--primary-color)"
+    ha-switch-checked-thumb-border-color: "var(--primary-color)"
+    ha-switch-checked-thumb-border-color-hover: "var(--primary-color)"
+    ha-slider-indicator-color: "var(--primary-color)"
+    ha-slider-thumb-color: "var(--primary-color)"
+    slider-color: "var(--primary-color)"
+
+    # --- Entity states: accent = on, status colours keep their meaning
+    state-active-color: "var(--primary-color)"
+    state-light-active-color: "var(--primary-color)"
+    state-switch-active-color: "var(--primary-color)"
+    state-cover-active-color: "var(--primary-color)"
+    state-fan-active-color: "var(--primary-color)"
+    state-vacuum-active-color: "var(--primary-color)"
+    state-vacuum-error-color: "var(--error-color)"
+    state-person-home-color: "var(--success-color)"
+    state-lock-locked-color: "var(--success-color)"
+    state-lock-locking-color: "var(--warning-color)"
+    state-lock-unlocking-color: "var(--warning-color)"
+    state-lock-opening-color: "var(--warning-color)"
+    state-lock-unlocked-color: "var(--error-color)"
+    state-lock-open-color: "var(--error-color)"
+    state-lock-jammed-color: "var(--error-color)"
+    state-sensor-battery-high-color: "var(--success-color)"
+    state-sensor-battery-medium-color: "var(--warning-color)"
+    state-sensor-battery-low-color: "var(--error-color)"
+    state-icon-error-color: "var(--error-color)"
+    state-unavailable-color: "var(--disabled-text-color)"
+
+    # --- Tables, inputs, dialogs
+    table-header-background-color: "var(--secondary-background-color)"
+    table-row-background-color: "var(--card-background-color)"
+    table-row-alternative-background-color: "var(--secondary-background-color)"
+    data-table-background-color: "var(--card-background-color)"
+    ha-color-form-background: "var(--input-fill-color)"
+    ha-dialog-surface-background: "var(--card-background-color)"
+    mdc-theme-surface: "var(--card-background-color)"
+    code-editor-background-color: "var(--input-fill-color)"
+
+  modes:
+    dark:
+      <<:
+        - &dark
+          # Surfaces
+          primary-background-color: "#05080C"
+          secondary-background-color: "#102230"
+          card-background-color: "#0A1620"
+          clear-background-color: "#05080C"
+          lovelace-background: "radial-gradient(ellipse at 50% 0%, #0B1E2A 0%, #05080C 62%) fixed"
+          ha-card-border-color: "#1E3A48"
+          ha-card-box-shadow: "inset 0 1px 0 rgba(var(--rgb-primary-color), 0.10)"
+          divider-color: "#16303D"
+          outline-color: "#2A5368"
+          outline-hover-color: "#7FA3B5"
+          scrollbar-thumb-color: "#2A5368"
+          sidebar-background-color: "#070E14"
+          app-header-background-color: "#070E14"
+          app-header-text-color: "#D8F3FF"
+          app-header-edit-background-color: "#0F2836"
+          ha-dialog-scrim-backdrop-filter: "brightness(45%)"
+          mdc-dialog-scrim-color: "rgba(2, 6, 10, 0.60)"
+          ha-tooltip-background-color: "#D8F3FF"
+          ha-tooltip-text-color: "#05080C"
+          # Text
+          primary-text-color: "#D8F3FF"
+          secondary-text-color: "#9EC2D3"
+          disabled-text-color: "#6E8FA0"
+          light-primary-color: "#1B4152"
+          text-light-primary-color: "#D8F3FF"
+          disabled-color: "#2A5368"
+          # Neutral scale (05 = darkest); Home Assistant derives borders and fills from it
+          ha-color-neutral-05: "#081119"
+          ha-color-neutral-10: "#0C1A24"
+          ha-color-neutral-20: "#102836"
+          ha-color-neutral-30: "#1E3A48"
+          ha-color-neutral-40: "#2A5368"
+          ha-color-neutral-50: "#5E8396"
+          ha-color-neutral-60: "#7FA3B5"
+          ha-color-neutral-70: "#9EC2D3"
+          ha-color-neutral-80: "#B5D5E3"
+          ha-color-neutral-90: "#D8F3FF"
+          ha-color-neutral-95: "#EAF8FF"
+          ha-color-text-primary: "#D8F3FF"
+          ha-color-on-neutral-loud: "#05080C"
+          # Inputs
+          input-fill-color: "#0D1D28"
+          input-ink-color: "#D8F3FF"
+          input-label-ink-color: "#9EC2D3"
+          input-idle-line-color: "#5E8396"
+          input-hover-line-color: "#9EC2D3"
+          input-dropdown-icon-color: "#9EC2D3"
+          input-outlined-idle-border-color: "#5E8396"
+          input-outlined-hover-border-color: "#9EC2D3"
+          input-disabled-fill-color: "#081119"
+          input-disabled-ink-color: "#6E8FA0"
+          # Status
+          success-color: "#3DDC97"
+          warning-color: "#FFB547"
+          error-color: "#FF7A6B"
+          info-color: "#7FB8D6"
+          nachtglas-on-status: "#1A1204"
+          state-icon-unavailable-color: "#6E8FA0"
+          state-inactive-color: "#5E8396"
+          state-climate-heat-color: "#FF9A5C"
+          state-climate-cool-color: "#5CB8FF"
+          state-climate-heat-cool-color: "#FFB547"
+          state-climate-auto-color: "#3DDC97"
+          state-climate-dry-color: "#F2D06B"
+          # Charts
+          graph-color-1: "#3FD0FF"
+          graph-color-2: "#FFB547"
+          graph-color-3: "#7CF2C8"
+          graph-color-4: "#B9A6FF"
+          graph-color-5: "#FF7A6B"
+          graph-color-6: "#3DDC97"
+          graph-color-7: "#F28FD0"
+          graph-color-8: "#7FA3B5"
+          history-unknown-color: "#2A5368"
+          # Named colours (entity icons, colour pickers)
+          red-color: "#FF7A6B"
+          pink-color: "#F28FD0"
+          purple-color: "#CF9BFF"
+          deep-purple-color: "#B9A6FF"
+          indigo-color: "#93A8FF"
+          blue-color: "#5CB8FF"
+          light-blue-color: "#6FCBFF"
+          cyan-color: "#3FD0FF"
+          teal-color: "#5FE3D0"
+          green-color: "#3DDC97"
+          light-green-color: "#9BE36B"
+          lime-color: "#CFE66A"
+          yellow-color: "#F2D06B"
+          amber-color: "#FFB547"
+          orange-color: "#FF9A5C"
+          deep-orange-color: "#FF8A5C"
+          brown-color: "#C9A38C"
+          # Energy dashboard
+          energy-grid-consumption-color: "#5CB8FF"
+          energy-grid-return-color: "#B9A6FF"
+          energy-solar-color: "#FFB547"
+          energy-non-fossil-color: "#3DDC97"
+          energy-battery-out-color: "#7CF2C8"
+          energy-battery-in-color: "#F28FD0"
+          energy-gas-color: "#FF7A6B"
+          energy-water-color: "#3FD0FF"
+        - &solid-dark
+          ha-card-background: "rgba(12, 26, 36, 0.78)"
+        - &blue-dark
+          primary-color: "#3FD0FF"
+          text-primary-color: "#04121A"
+          nachtglas-accent-hover: "#9BE7FF"
+    light:
+      <<:
+        - &light
+          # Surfaces
+          primary-background-color: "#EEF4F7"
+          secondary-background-color: "#E1EBF0"
+          card-background-color: "#FFFFFF"
+          clear-background-color: "#FFFFFF"
+          lovelace-background: "radial-gradient(ellipse at 50% 0%, #FAFDFE 0%, #EEF4F7 62%) fixed"
+          ha-card-border-color: "#C6D7DF"
+          ha-card-box-shadow: "0 1px 2px rgba(11, 30, 42, 0.06)"
+          divider-color: "#D5E2E8"
+          outline-color: "#A9C0CB"
+          outline-hover-color: "#557888"
+          scrollbar-thumb-color: "#9CB5C1"
+          sidebar-background-color: "#F8FBFC"
+          app-header-background-color: "#F8FBFC"
+          app-header-text-color: "#0B1E2A"
+          app-header-edit-background-color: "#D5E7EF"
+          ha-dialog-scrim-backdrop-filter: "brightness(68%)"
+          mdc-dialog-scrim-color: "rgba(11, 30, 42, 0.40)"
+          ha-tooltip-background-color: "#0B1E2A"
+          ha-tooltip-text-color: "#EAF8FF"
+          # Text
+          primary-text-color: "#0B1E2A"
+          secondary-text-color: "#3F5F6F"
+          disabled-text-color: "#5B7685"
+          light-primary-color: "#CFE3EC"
+          text-light-primary-color: "#0B1E2A"
+          disabled-color: "#A9C0CB"
+          # Neutral scale
+          ha-color-neutral-05: "#0B1E2A"
+          ha-color-neutral-10: "#12303F"
+          ha-color-neutral-20: "#1D4152"
+          ha-color-neutral-30: "#2F5466"
+          ha-color-neutral-40: "#3F5F6F"
+          ha-color-neutral-50: "#4F6F7F"
+          ha-color-neutral-60: "#5B7685"
+          ha-color-neutral-70: "#8CA6B3"
+          ha-color-neutral-80: "#B9CCD5"
+          ha-color-neutral-90: "#DCE8ED"
+          ha-color-neutral-95: "#EEF4F7"
+          ha-color-text-primary: "#0B1E2A"
+          ha-color-on-neutral-loud: "#FFFFFF"
+          # Inputs
+          input-fill-color: "#EEF4F7"
+          input-ink-color: "#0B1E2A"
+          input-label-ink-color: "#3F5F6F"
+          input-idle-line-color: "#5B7685"
+          input-hover-line-color: "#0B1E2A"
+          input-dropdown-icon-color: "#3F5F6F"
+          input-outlined-idle-border-color: "#5B7685"
+          input-outlined-hover-border-color: "#0B1E2A"
+          input-disabled-fill-color: "#F5F8FA"
+          input-disabled-ink-color: "#5B7685"
+          # Status
+          success-color: "#0B7548"
+          warning-color: "#8A5200"
+          error-color: "#BF3326"
+          info-color: "#2B6C8C"
+          nachtglas-on-status: "#FFFFFF"
+          state-icon-unavailable-color: "#5B7685"
+          state-inactive-color: "#5B7685"
+          state-climate-heat-color: "#C2500A"
+          state-climate-cool-color: "#0B6FB8"
+          state-climate-heat-cool-color: "#8A5200"
+          state-climate-auto-color: "#0B7548"
+          state-climate-dry-color: "#7A6200"
+          # Charts
+          graph-color-1: "#006E96"
+          graph-color-2: "#B86A00"
+          graph-color-3: "#0A8A72"
+          graph-color-4: "#6B4BC4"
+          graph-color-5: "#BF3326"
+          graph-color-6: "#0B7548"
+          graph-color-7: "#B03A86"
+          graph-color-8: "#557888"
+          history-unknown-color: "#A9C0CB"
+          # Named colours (entity icons, colour pickers)
+          red-color: "#BF3326"
+          pink-color: "#B03A86"
+          purple-color: "#8A3FC0"
+          deep-purple-color: "#6444BD"
+          indigo-color: "#4254C5"
+          blue-color: "#0B6FB8"
+          light-blue-color: "#0A76A8"
+          cyan-color: "#007C99"
+          teal-color: "#0A7F70"
+          green-color: "#0B7548"
+          light-green-color: "#4B7A12"
+          lime-color: "#697300"
+          yellow-color: "#7A6200"
+          amber-color: "#8A5200"
+          orange-color: "#B04A00"
+          deep-orange-color: "#B8420A"
+          brown-color: "#7A5542"
+          # Energy dashboard
+          energy-grid-consumption-color: "#0B6FB8"
+          energy-grid-return-color: "#6B4BC4"
+          energy-solar-color: "#B86A00"
+          energy-non-fossil-color: "#0B7548"
+          energy-battery-out-color: "#0A8A72"
+          energy-battery-in-color: "#B03A86"
+          energy-gas-color: "#BF3326"
+          energy-water-color: "#00809E"
+        - &solid-light
+          ha-card-background: "#FFFFFF"
+        - &blue-light
+          primary-color: "#006A91"
+          text-primary-color: "#FFFFFF"
+          nachtglas-accent-hover: "#004F6D"
+
+Nachtglas Mint:
+  <<: *base
+  modes:
+    dark:
+      <<:
+        - *dark
+        - *solid-dark
+        - &mint-dark
+          primary-color: "#7CF2C8"
+          text-primary-color: "#04121A"
+          nachtglas-accent-hover: "#B8F8E1"
+    light:
+      <<:
+        - *light
+        - *solid-light
+        - &mint-light
+          primary-color: "#0A6F5C"
+          text-primary-color: "#FFFFFF"
+          nachtglas-accent-hover: "#075345"
+
+Nachtglas Orange:
+  <<: *base
+  modes:
+    dark:
+      <<:
+        - *dark
+        - *solid-dark
+        - &orange-dark
+          primary-color: "#FFB547"
+          text-primary-color: "#1A1204"
+          nachtglas-accent-hover: "#FFD08A"
+    light:
+      <<:
+        - *light
+        - *solid-light
+        - &orange-light
+          primary-color: "#944E00"
+          text-primary-color: "#FFFFFF"
+          nachtglas-accent-hover: "#703B00"
+
+Nachtglas Violet:
+  <<: *base
+  modes:
+    dark:
+      <<:
+        - *dark
+        - *solid-dark
+        - &violet-dark
+          primary-color: "#B9A6FF"
+          text-primary-color: "#0E0820"
+          nachtglas-accent-hover: "#DACFFF"
+    light:
+      <<:
+        - *light
+        - *solid-light
+        - &violet-light
+          primary-color: "#6444BD"
+          text-primary-color: "#FFFFFF"
+          nachtglas-accent-hover: "#4C3393"
+
+# ---------------------------------------------------------------------------------------------
+# Plus variants: the same colours plus glowing edges and glass. They need the optional card-mod
+# add-on; without it they look like the variants above (the card-mod-… keys are ignored).
+# ---------------------------------------------------------------------------------------------
+
+Nachtglas Plus:
+  card-mod-theme: "Nachtglas Plus"
+  <<:
+    - *base
+    - &plus
+      ha-card-backdrop-filter: "blur(10px) saturate(1.15)"
+      ha-dialog-surface-backdrop-filter: "blur(16px)"
+      card-mod-card: |
+        ha-card {
+          --nachtglas-edge: rgba(var(--rgb-primary-color), 0.34);
+          border-color: var(--nachtglas-edge);
+          box-shadow:
+            inset 0 1px 0 rgba(var(--rgb-primary-color), 0.22),
+            0 0 14px -4px rgba(var(--rgb-primary-color), 0.38);
+          transition: box-shadow 160ms, border-color 160ms;
+        }
+        ha-card:hover {
+          --nachtglas-edge: rgba(var(--rgb-primary-color), 0.60);
+        }
+        ha-card.type-heading,
+        ha-card.type-markdown.no-border {
+          box-shadow: none;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          ha-card { transition: none; }
+        }
+  modes:
+    dark:
+      <<:
+        - *dark
+        - &glass-dark
+          ha-card-background: "rgba(12, 26, 36, 0.62)"
+        - *blue-dark
+    light:
+      <<:
+        - *light
+        - &glass-light
+          ha-card-background: "rgba(255, 255, 255, 0.82)"
+        - *blue-light
+
+Nachtglas Plus Mint:
+  <<: [*base, *plus]
+  card-mod-theme: "Nachtglas Plus Mint"
+  modes:
+    dark:
+      <<: [*dark, *glass-dark, *mint-dark]
+    light:
+      <<: [*light, *glass-light, *mint-light]
+
+Nachtglas Plus Orange:
+  <<: [*base, *plus]
+  card-mod-theme: "Nachtglas Plus Orange"
+  modes:
+    dark:
+      <<: [*dark, *glass-dark, *orange-dark]
+    light:
+      <<: [*light, *glass-light, *orange-light]
+
+Nachtglas Plus Violet:
+  <<: [*base, *plus]
+  card-mod-theme: "Nachtglas Plus Violet"
+  modes:
+    dark:
+      <<: [*dark, *glass-dark, *violet-dark]
+    light:
+      <<: [*light, *glass-light, *violet-light]

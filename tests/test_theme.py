@@ -1,0 +1,192 @@
+"""Prüft die Theme-Datei: Aufbau, Vollständigkeit, Kontraste (WCAG AA) und Datenschutz."""
+
+import re
+from pathlib import Path
+
+import pytest
+import yaml
+
+ROOT = Path(__file__).resolve().parent.parent
+THEME_FILE = ROOT / "themes" / "nachtglas.yaml"
+TEXT = THEME_FILE.read_text(encoding="utf-8")
+THEMES: dict[str, dict] = yaml.safe_load(TEXT)
+ACCENTS = ["", " Mint", " Orange", " Violet"]
+NAMES = [f"Nachtglas{plus}{accent}" for plus in ("", " Plus") for accent in ACCENTS]
+CASES = [(name, mode) for name in NAMES for mode in ("dark", "light")]
+TEXT_MIN = 4.5  # WCAG AA, normaler Text
+GRAPHIC_MIN = 3.0  # WCAG AA, Symbole, Bedienelemente, Diagramme
+
+NAMED_COLORS = ["red", "pink", "purple", "deep-purple", "indigo", "blue", "light-blue", "cyan", "teal"]
+NAMED_COLORS += ["green", "light-green", "lime", "yellow", "amber", "orange", "deep-orange", "brown"]
+
+Rgb = tuple[float, float, float]
+
+
+def merged(name: str, mode: str) -> dict[str, str]:
+    theme = THEMES[name]
+    return {k: v for k, v in theme.items() if k != "modes"} | theme["modes"][mode]
+
+
+def rgb(value: str) -> Rgb:
+    return tuple(int(value[i : i + 2], 16) for i in (1, 3, 5))  # type: ignore[return-value]
+
+
+def over(value: str, below: Rgb) -> Rgb:
+    """Farbe (#RRGGBB oder rgba(...)) deckend auf den Untergrund rechnen."""
+    if value.startswith("#"):
+        return rgb(value)
+    r, g, b, a = (float(x) for x in re.findall(r"[\d.]+", value))
+    return tuple(a * c + (1 - a) * d for c, d in zip((r, g, b), below, strict=True))  # type: ignore[return-value]
+
+
+def luminance(color: Rgb) -> float:
+    parts = [c / 255 for c in color]
+    lin = [c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4 for c in parts]
+    return 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2]
+
+
+def contrast(a: Rgb, b: Rgb) -> float:
+    high, low = sorted((luminance(a), luminance(b)), reverse=True)
+    return (high + 0.05) / (low + 0.05)
+
+
+def resolve(values: dict[str, str], key: str) -> str:
+    value = values[key]
+    while match := re.fullmatch(r"var\(--([a-z0-9-]+)\)", value):
+        value = values[match[1]]
+    return value
+
+
+def surfaces(v: dict[str, str]) -> dict[str, Rgb]:
+    page = rgb(v["primary-background-color"])
+    # Hellster Punkt des Verlaufs: ungünstigster Untergrund für durchscheinende Karten
+    glow = rgb(re.findall(r"#[0-9A-F]{6}", v["lovelace-background"])[0])
+    return {
+        "Seite": page,
+        "Verlauf": glow,
+        "Karte": over(v["ha-card-background"], page),
+        "Karte auf Verlauf": over(v["ha-card-background"], glow),
+        "Dialog": rgb(v["card-background-color"]),
+        "Nebenfläche": rgb(v["secondary-background-color"]),
+        "Seitenleiste": rgb(v["sidebar-background-color"]),
+        "Kopfzeile": rgb(v["app-header-background-color"]),
+        "Eingabefeld": rgb(v["input-fill-color"]),
+    }
+
+
+def test_all_variants_exist() -> None:
+    assert list(THEMES) == NAMES
+
+
+@pytest.mark.parametrize("name", NAMES)
+def test_only_strings_like_home_assistant_expects(name: str) -> None:
+    theme = THEMES[name]
+    assert set(theme["modes"]) == {"dark", "light"}
+    flat = [theme["modes"]["dark"], theme["modes"]["light"]]
+    flat.append({k: v for k, v in theme.items() if k != "modes"})
+    assert all(isinstance(k, str) and isinstance(v, str) for part in flat for k, v in part.items())
+
+
+def test_merged_blocks_do_not_overlap() -> None:
+    """Home Assistant warnt bei jedem Schlüssel, der durch „<<“ doppelt vorkommt."""
+    doubles: list[str] = []
+
+    def keys(node: yaml.MappingNode) -> list[str]:
+        found: list[str] = []
+        for key, value in node.value:
+            if key.tag == "tag:yaml.org,2002:merge":
+                parts = value.value if isinstance(value, yaml.SequenceNode) else [value]
+                for part in parts:
+                    found += keys(part)
+            else:
+                found.append(key.value)
+                if isinstance(value, yaml.MappingNode):
+                    keys(value)
+        doubles.extend({k for k in found if found.count(k) > 1})
+        return found
+
+    root = yaml.compose(TEXT)
+    assert isinstance(root, yaml.MappingNode)
+    keys(root)
+    assert not doubles, doubles
+
+
+@pytest.mark.parametrize("name", NAMES)
+def test_modes_define_the_same_keys(name: str) -> None:
+    assert set(THEMES[name]["modes"]["dark"]) == set(THEMES[name]["modes"]["light"])
+
+
+@pytest.mark.parametrize(("name", "mode"), CASES)
+def test_text_contrast(name: str, mode: str) -> None:
+    v = merged(name, mode)
+    keys = ["primary-text-color", "secondary-text-color", "primary-color"]
+    keys += ["success-color", "warning-color", "error-color", "info-color"]
+    bad = [
+        f"{key} auf {where}: {value:.2f}"
+        for key in keys
+        for where, below in surfaces(v).items()
+        if (value := contrast(rgb(resolve(v, key)), below)) < TEXT_MIN
+    ]
+    assert not bad, bad
+
+
+@pytest.mark.parametrize(("name", "mode"), CASES)
+def test_text_on_filled_areas(name: str, mode: str) -> None:
+    v = merged(name, mode)
+    pairs = [("text-primary-color", "primary-color")]
+    pairs += [("text-primary-color", "nachtglas-accent-hover")]
+    pairs += [("text-light-primary-color", "light-primary-color")]
+    pairs += [("ha-tooltip-text-color", "ha-tooltip-background-color")]
+    pairs += [("nachtglas-on-status", f"{s}-color") for s in ("success", "warning", "error")]
+    bad = [
+        f"{a} auf {b}: {value:.2f}"
+        for a, b in pairs
+        if (value := contrast(rgb(resolve(v, a)), rgb(resolve(v, b)))) < TEXT_MIN
+    ]
+    assert not bad, bad
+
+
+@pytest.mark.parametrize(("name", "mode"), CASES)
+def test_graphics_contrast(name: str, mode: str) -> None:
+    v = merged(name, mode)
+    prefixes = ("graph-color-", "energy-", "state-climate-")
+    keys = [k for k in v if k.startswith(prefixes)]
+    keys += [f"{name}-color" for name in NAMED_COLORS]
+    keys += ["disabled-text-color", "state-inactive-color", "input-idle-line-color"]
+    bad = [
+        f"{key} auf {where}: {value:.2f}"
+        for key in keys
+        for where in ("Karte", "Karte auf Verlauf", "Dialog")
+        if (value := contrast(rgb(resolve(v, key)), surfaces(v)[where])) < GRAPHIC_MIN
+    ]
+    assert not bad, bad
+
+
+@pytest.mark.parametrize("name", NAMES)
+def test_card_mod_only_in_plus(name: str) -> None:
+    keys = [k for k in THEMES[name] if k.startswith("card-mod-")]
+    assert bool(keys) == ("Plus" in name)
+    if keys:
+        assert THEMES[name]["card-mod-theme"] == name
+
+
+def test_no_external_requests() -> None:
+    assert not re.search(r"https?://|url\(|@import", TEXT)
+
+
+def test_no_private_data_in_repo() -> None:
+    """Keine Heimnetz-Adressen, E-Mails oder lokalen Pfade in Textdateien."""
+    pattern = re.compile(
+        r"\b192\.168\.\d|\b10\.\d+\.\d+\.\d+\b|[A-Za-z]:\\\\?Users|[\w.]+@(gmail|gmx|web)\.", re.I
+    )
+    suffixes = {".yaml", ".yml", ".md", ".py", ".json", ".toml", ".txt"}
+    skip = {".git", ".venv", ".preview", "__pycache__"}
+    hits = [
+        str(path.relative_to(ROOT))
+        for path in ROOT.rglob("*")
+        if path.suffix in suffixes
+        and not skip & set(path.relative_to(ROOT).parts)
+        and path != Path(__file__).resolve()
+        and pattern.search(path.read_text(encoding="utf-8"))
+    ]
+    assert not hits, hits

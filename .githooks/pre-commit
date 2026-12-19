@@ -1,0 +1,3 @@
+#!/bin/sh
+# Sucht vor jedem Commit nach Geheimnissen. Einmalig aktivieren: git config core.hooksPath .githooks
+exec gitleaks git --staged --no-banner --redact
