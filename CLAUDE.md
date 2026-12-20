@@ -17,11 +17,12 @@ Home-Assistant-Theme zur Veröffentlichung über HACS. Ein einziges Produkt: `th
 - Keine privaten Namen, Adressen oder Pfade. Bildschirmfotos nur mit Demodaten.
 - Theme-Namen nach der ersten Veröffentlichung nicht mehr ändern, sie stehen in den Nutzerprofilen.
 - Nicht pushen und nichts veröffentlichen, bevor die Veröffentlichung ausdrücklich freigegeben ist.
+- Keine `card-mod-…-yaml`-Schlüssel im Theme, siehe `docs/adr/0003-knoepfe-und-card-mod.md`.
 - card-mod nur in der lokalen Testinstanz verwenden, nie ins Repo legen.
 - Farben sind fest und eigenständig, siehe `docs/adr/0002-feste-eigene-farben.md`.
 
 ## Stabilitätskriterien
 
-- `pytest`, `ruff check`, `ruff format --check` und Gitleaks sind grün.
+- `pytest`, `ruff check`, `ruff format --check`, `tools/check_privacy.py` und Gitleaks sind grün.
 - Text mindestens 4,5:1, Symbole und Diagramme mindestens 3:1.
 - Die Vorschau-Instanz lädt das Theme ohne Warnung im Log.

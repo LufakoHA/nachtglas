@@ -13,7 +13,7 @@ Farben und folgt späteren Änderungen am HUD nicht. Siehe [ADR 0002](adr/0002-f
 ## Phasen
 
 1. Theme, Varianten, Prüfungen, Vorschau, Dokumentation (umgesetzt)
-2. Test in einer echten Installation
+2. Test in einer echten Installation und Nacharbeit (umgesetzt, zweite Testrunde offen)
 3. Veröffentlichung auf GitHub und als eigenes HACS-Repository
 4. Optional: Aufnahme in die HACS-Standardliste
 

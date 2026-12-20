@@ -3,9 +3,9 @@
 Ein dunkles, ruhiges Theme für [Home Assistant](https://www.home-assistant.io/): tiefe blauschwarze
 Flächen, eine Akzentfarbe, feine Leuchtkanten und klare Zustandsfarben. Ein heller Modus ist dabei.
 
-[English version](README.md)
+[English version](https://github.com/LufakoHA/nachtglas/blob/main/README.md)
 
-![Dashboard im dunklen Modus](docs/images/home-dark.png)
+![Dashboard im dunklen Modus](https://raw.githubusercontent.com/LufakoHA/nachtglas/main/docs/images/home-dark.png)
 
 ## Das bekommst du
 
@@ -29,7 +29,7 @@ Flächen, eine Akzentfarbe, feine Leuchtkanten und klare Zustandsfarben. Ein hel
 
 ### Von Hand
 
-1. [`themes/nachtglas.yaml`](themes/nachtglas.yaml) nach `config/themes/nachtglas.yaml` kopieren.
+1. [`themes/nachtglas.yaml`](https://github.com/LufakoHA/nachtglas/blob/main/themes/nachtglas.yaml) nach `config/themes/nachtglas.yaml` kopieren.
 2. In der `configuration.yaml` muss stehen:
 
    ```yaml
@@ -68,34 +68,48 @@ data:
 
 | Mint | Orange | Violett |
 |---|---|---|
-| ![Mint](docs/images/accent-mint.png) | ![Orange](docs/images/accent-orange.png) | ![Violett](docs/images/accent-violet.png) |
+| ![Mint](https://raw.githubusercontent.com/LufakoHA/nachtglas/main/docs/images/accent-mint.png) | ![Orange](https://raw.githubusercontent.com/LufakoHA/nachtglas/main/docs/images/accent-orange.png) | ![Violett](https://raw.githubusercontent.com/LufakoHA/nachtglas/main/docs/images/accent-violet.png) |
 
 ### Plus und card-mod
 
-Die Plus-Varianten legen einen sanften Schein um jede Karte. Dafür brauchst du
+Die Plus-Varianten geben jeder Karte einen leuchtenden Rand in der Akzentfarbe und der Medienkarte eine
+ruhige Fläche statt der Farbe aus dem Cover. Dafür brauchst du
 [card-mod](https://github.com/thomasloven/lovelace-card-mod), das du getrennt über HACS installierst.
-Ohne card-mod funktionieren die Plus-Varianten trotzdem, nur der Schein fehlt. Unschärfe-Effekte können
-ältere Tablets bremsen. Nimm dort die normalen Varianten.
+Geprüft mit card-mod 4.2.1. Ohne card-mod funktionieren die Plus-Varianten trotzdem, nur diese beiden
+Effekte fehlen. Unschärfe-Effekte können ältere Tablets bremsen. Nimm dort die normalen Varianten.
 
-![Plus-Variante](docs/images/plus-dark.png)
+![Plus-Variante, dunkel](https://raw.githubusercontent.com/LufakoHA/nachtglas/main/docs/images/plus-dark.png)
+
+### Vorlagen für einzelne Karten
+
+Manche Teile einer Kachel erreicht kein Theme. Mit card-mod kannst du sie je Karte anpassen: Karte
+bearbeiten, **Code-Editor anzeigen** und den Inhalt der Vorlage unten anfügen.
+
+| Vorlage | Wirkung |
+|---|---|
+| [toggle.yaml](https://github.com/LufakoHA/nachtglas/blob/main/docs/card-mod/toggle.yaml) | Eingeschalteter Knopf getönt, Rand und Symbol in der Akzentfarbe |
+| [modes.yaml](https://github.com/LufakoHA/nachtglas/blob/main/docs/card-mod/modes.yaml) | Gewählter Thermostat-Modus getönt statt weiß auf hell |
+| [weather.yaml](https://github.com/LufakoHA/nachtglas/blob/main/docs/card-mod/weather.yaml) | Kräftige Linie und Balken in der Wetter-Kachel |
+
+![Links nur das Theme, rechts mit Vorlage](https://raw.githubusercontent.com/LufakoHA/nachtglas/main/docs/images/snippets-light.png)
 
 ## Weitere Bildschirmfotos
 
 | Dunkel | Hell |
 |---|---|
-| ![Dashboard, dunkel](docs/images/home-dark.png) | ![Dashboard, hell](docs/images/home-light.png) |
-| ![Bedienung und Verlauf, dunkel](docs/images/more-dark.png) | ![Bedienung und Verlauf, hell](docs/images/more-light.png) |
-| ![Energie, dunkel](docs/images/energy-dark.png) | ![Energie, hell](docs/images/energy-light.png) |
-| ![Dialog, dunkel](docs/images/dialog-dark.png) | ![Dialog, hell](docs/images/dialog-light.png) |
-| ![Handy, dunkel](docs/images/phone-dark.png) | ![Handy, hell](docs/images/phone-light.png) |
+| ![Dashboard, dunkel](https://raw.githubusercontent.com/LufakoHA/nachtglas/main/docs/images/home-dark.png) | ![Dashboard, hell](https://raw.githubusercontent.com/LufakoHA/nachtglas/main/docs/images/home-light.png) |
+| ![Bedienung und Verlauf, dunkel](https://raw.githubusercontent.com/LufakoHA/nachtglas/main/docs/images/more-dark.png) | ![Bedienung und Verlauf, hell](https://raw.githubusercontent.com/LufakoHA/nachtglas/main/docs/images/more-light.png) |
+| ![Energie, dunkel](https://raw.githubusercontent.com/LufakoHA/nachtglas/main/docs/images/energy-dark.png) | ![Energie, hell](https://raw.githubusercontent.com/LufakoHA/nachtglas/main/docs/images/energy-light.png) |
+| ![Dialog, dunkel](https://raw.githubusercontent.com/LufakoHA/nachtglas/main/docs/images/dialog-dark.png) | ![Dialog, hell](https://raw.githubusercontent.com/LufakoHA/nachtglas/main/docs/images/dialog-light.png) |
+| ![Handy, dunkel](https://raw.githubusercontent.com/LufakoHA/nachtglas/main/docs/images/phone-dark.png) | ![Handy, hell](https://raw.githubusercontent.com/LufakoHA/nachtglas/main/docs/images/phone-light.png) |
 
-Alle Bilder zeigen die Demodaten, die Home Assistant mitbringt. Für die Plus-Bilder wurden die
-Karten-Stile des Themes direkt eingesetzt, ohne card-mod selbst.
+Alle Bilder zeigen die Demodaten, die Home Assistant mitbringt.
 
 ## Schriften
 
-Das Theme nutzt Inter, Space Grotesk und JetBrains Mono, **wenn sie auf deinem Gerät installiert
-sind**. Sonst erscheint Roboto, das Home Assistant mitbringt. Es wird nichts heruntergeladen.
+Das Theme nutzt [Inter](https://rsms.me/inter/), [Space Grotesk](https://fonts.google.com/specimen/Space+Grotesk) und [JetBrains Mono](https://www.jetbrains.com/lp/mono/),
+**wenn sie auf deinem Gerät installiert sind**. Sonst erscheint Roboto, das Home Assistant mitbringt.
+Es wird nichts heruntergeladen.
 
 ## Eigene Farben
 
@@ -105,13 +119,15 @@ du seine zwei Blöcke, zum Beispiel `&blue-dark` und `&blue-light`. Ein HACS-Upd
 
 ## Bekannte Grenzen
 
-- Home Assistant zeichnet das Symbol eines gewählten Kachel-Knopfs immer weiß. Auf den hellen
-  Akzentfarben im dunklen Modus ist der Kontrast gering, und ein Theme kann das nicht ändern.
-- Farbige Lampen zeigen ihre echte Farbe statt des Akzents.
-- Medienkarten übernehmen ihre Farben vom Cover.
-
-Getestet mit Home Assistant 2026.12.
+- **Weißes Symbol auf gewählten Knöpfen:** Home Assistant gibt es fest vor. Umschalter nutzen deshalb
+  einen dunkleren Ton des Akzents, auf dem es lesbar bleibt. Modus-Knöpfe von Thermostat und Alarmanlage
+  bleiben im dunklen Modus hell. Dafür gibt es beim Thermostat die Vorlage `modes.yaml`.
+- **Wetter-Kachel:** Die Temperaturlinie hat feste Farben von Home Assistant, die Niederschlagsbalken
+  sind fest auf 40 % Deckkraft gestellt. Abhilfe: die Vorlage `weather.yaml`.
+- **Medienkarten** übernehmen ihre Farbe aus dem Cover. Nur Plus mit card-mod ändert das.
+- **Farbige Lampen** zeigen ihre echte Farbe statt des Akzents.
+- **Dialoge am Handy** gleiten von unten herein und haben keinen Rand.
 
 ## Lizenz
 
-[MIT](LICENSE)
+[MIT](https://github.com/LufakoHA/nachtglas/blob/main/LICENSE)

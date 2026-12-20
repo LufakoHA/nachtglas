@@ -3,9 +3,9 @@
 A dark, calm theme for [Home Assistant](https://www.home-assistant.io/): deep blue-black surfaces, one
 accent colour, fine luminous edges and clear status colours. Light mode included.
 
-[Deutsche Anleitung](README.de.md)
+[Deutsche Anleitung](https://github.com/LufakoHA/nachtglas/blob/main/README.de.md)
 
-![Dashboard in dark mode](docs/images/home-dark.png)
+![Dashboard in dark mode](https://raw.githubusercontent.com/LufakoHA/nachtglas/main/docs/images/home-dark.png)
 
 ## Features
 
@@ -28,7 +28,7 @@ accent colour, fine luminous edges and clear status colours. Light mode included
 
 ### Manual
 
-1. Copy [`themes/nachtglas.yaml`](themes/nachtglas.yaml) to `config/themes/nachtglas.yaml`.
+1. Copy [`themes/nachtglas.yaml`](https://github.com/LufakoHA/nachtglas/blob/main/themes/nachtglas.yaml) to `config/themes/nachtglas.yaml`.
 2. Make sure your `configuration.yaml` contains:
 
    ```yaml
@@ -66,34 +66,48 @@ data:
 
 | Mint | Orange | Violet |
 |---|---|---|
-| ![Mint](docs/images/accent-mint.png) | ![Orange](docs/images/accent-orange.png) | ![Violet](docs/images/accent-violet.png) |
+| ![Mint](https://raw.githubusercontent.com/LufakoHA/nachtglas/main/docs/images/accent-mint.png) | ![Orange](https://raw.githubusercontent.com/LufakoHA/nachtglas/main/docs/images/accent-orange.png) | ![Violet](https://raw.githubusercontent.com/LufakoHA/nachtglas/main/docs/images/accent-violet.png) |
 
 ### Plus and card-mod
 
-The Plus variants add a soft glow around every card. This part needs
+The Plus variants give every card a glowing edge in the accent colour, and the media card a calm surface
+instead of the colour from the cover. This needs
 [card-mod](https://github.com/thomasloven/lovelace-card-mod), which you install separately through HACS.
-Without card-mod the Plus variants still work; only the glow is missing. Blur effects can slow down
-older tablets. Use the normal variants there.
+Tested with card-mod 4.2.1. Without card-mod the Plus variants still work; only these two effects are
+missing. Blur effects can slow down older tablets. Use the normal variants there.
 
-![Plus variant](docs/images/plus-dark.png)
+![Plus variant, dark](https://raw.githubusercontent.com/LufakoHA/nachtglas/main/docs/images/plus-dark.png)
+
+### Snippets for single cards
+
+No theme can reach some parts of a tile. With card-mod you can change them per card: edit the card,
+choose **Show code editor** and add the content of the snippet at the end.
+
+| Snippet | Effect |
+|---|---|
+| [toggle.yaml](https://github.com/LufakoHA/nachtglas/blob/main/docs/card-mod/toggle.yaml) | Active button tinted, edge and icon in the accent colour |
+| [modes.yaml](https://github.com/LufakoHA/nachtglas/blob/main/docs/card-mod/modes.yaml) | Selected thermostat mode tinted instead of white on a bright colour |
+| [weather.yaml](https://github.com/LufakoHA/nachtglas/blob/main/docs/card-mod/weather.yaml) | Strong line and bars in the weather tile |
+
+![Left: theme only, right: with snippet](https://raw.githubusercontent.com/LufakoHA/nachtglas/main/docs/images/snippets-light.png)
 
 ## More screenshots
 
 | Dark | Light |
 |---|---|
-| ![Dashboard, dark](docs/images/home-dark.png) | ![Dashboard, light](docs/images/home-light.png) |
-| ![Controls and history, dark](docs/images/more-dark.png) | ![Controls and history, light](docs/images/more-light.png) |
-| ![Energy, dark](docs/images/energy-dark.png) | ![Energy, light](docs/images/energy-light.png) |
-| ![Dialog, dark](docs/images/dialog-dark.png) | ![Dialog, light](docs/images/dialog-light.png) |
-| ![Phone, dark](docs/images/phone-dark.png) | ![Phone, light](docs/images/phone-light.png) |
+| ![Dashboard, dark](https://raw.githubusercontent.com/LufakoHA/nachtglas/main/docs/images/home-dark.png) | ![Dashboard, light](https://raw.githubusercontent.com/LufakoHA/nachtglas/main/docs/images/home-light.png) |
+| ![Controls and history, dark](https://raw.githubusercontent.com/LufakoHA/nachtglas/main/docs/images/more-dark.png) | ![Controls and history, light](https://raw.githubusercontent.com/LufakoHA/nachtglas/main/docs/images/more-light.png) |
+| ![Energy, dark](https://raw.githubusercontent.com/LufakoHA/nachtglas/main/docs/images/energy-dark.png) | ![Energy, light](https://raw.githubusercontent.com/LufakoHA/nachtglas/main/docs/images/energy-light.png) |
+| ![Dialog, dark](https://raw.githubusercontent.com/LufakoHA/nachtglas/main/docs/images/dialog-dark.png) | ![Dialog, light](https://raw.githubusercontent.com/LufakoHA/nachtglas/main/docs/images/dialog-light.png) |
+| ![Phone, dark](https://raw.githubusercontent.com/LufakoHA/nachtglas/main/docs/images/phone-dark.png) | ![Phone, light](https://raw.githubusercontent.com/LufakoHA/nachtglas/main/docs/images/phone-light.png) |
 
-All screenshots show the demo data that ships with Home Assistant. The glow in the Plus screenshots was
-rendered by applying the theme's card styles directly, without card-mod itself.
+All screenshots show the demo data that ships with Home Assistant.
 
 ## Fonts
 
-The theme uses Inter, Space Grotesk and JetBrains Mono **if they are installed on your device**.
-Otherwise it falls back to Roboto, which ships with Home Assistant. Nothing is downloaded.
+The theme uses [Inter](https://rsms.me/inter/), [Space Grotesk](https://fonts.google.com/specimen/Space+Grotesk) and [JetBrains Mono](https://www.jetbrains.com/lp/mono/)
+**if they are installed on your device**. Otherwise it falls back to Roboto, which ships with Home
+Assistant. Nothing is downloaded.
 
 ## Custom colours
 
@@ -103,13 +117,15 @@ renamed copy of the file and of the themes in it.
 
 ## Known limits
 
-- Home Assistant draws the icon of a selected tile button in white. On the bright accents in dark mode
-  its contrast is low, and a theme cannot change it.
-- Lights with a colour show their real colour instead of the accent.
-- Media cards take their colours from the cover art.
-
-Tested with Home Assistant 2026.12.
+- **White icon on selected buttons:** Home Assistant fixes this colour. Toggles therefore use a darker tone
+  of the accent that keeps the icon readable. Mode buttons of thermostats and alarm panels stay bright in
+  dark mode. For thermostats, use the snippet `modes.yaml`.
+- **Weather tile:** the temperature line has fixed Home Assistant colours, and the precipitation bars are
+  fixed at 40 % opacity. The snippet `weather.yaml` changes both.
+- **Media cards** take their colour from the cover art. Only Plus with card-mod changes that.
+- **Coloured lights** show their real colour instead of the accent.
+- **Dialogs on phones** slide in from the bottom and have no edge.
 
 ## License
 
-[MIT](LICENSE)
+[MIT](https://github.com/LufakoHA/nachtglas/blob/main/LICENSE)

@@ -11,3 +11,14 @@ visible redesign, patch = colour or contrast fix.
 - Theme **Nachtglas** with dark and light mode and the accents blue (default), mint, orange and violet.
 - **Plus** variants with glowing edges and glass effect (optional, needs card-mod).
 - Automated checks: file structure, WCAG AA contrast, no external requests.
+- Card snippets for card-mod: tinted toggle button, thermostat modes, weather tile.
+- Privacy check for files, image metadata and commit messages.
+
+### Changed
+
+- Light mode: cooler background, pure white cards, clearly visible edges, darker secondary text.
+- Every accent has its own OK, warning and error colours, so they never look like the accent.
+- The first chart line uses the accent colour.
+- Toggles use a darker accent tone, so that the white icon stays readable.
+- Dialogs have a fine edge.
+- Plus: stronger glowing edge and a calm media card.
