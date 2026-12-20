@@ -19,6 +19,9 @@ TEXT_MIN = 4.5  # WCAG AA, normaler Text
 GRAPHIC_MIN = 3.0  # WCAG AA, Symbole, Bedienelemente, Diagramme
 HUE_MIN = 25  # Grad im OKLCH-Farbkreis zwischen Akzent, OK, Warnung und Fehler
 WHITE: tuple[float, float, float] = (255, 255, 255)
+# Bereiche mit Umschaltknopf, auf dem Home Assistant ein weißes Symbol zeichnet
+TOGGLES = ["light-active", "switch-active", "input_boolean-active", "automation-active", "group-active"]
+TOGGLES += ["fan-active", "humidifier-on", "valve-active", "siren-active"]
 
 NAMED_COLORS = ["red", "pink", "purple", "deep-purple", "indigo", "blue", "light-blue", "cyan", "teal"]
 NAMED_COLORS += ["green", "light-green", "lime", "yellow", "amber", "orange", "deep-orange", "brown"]
@@ -198,6 +201,19 @@ def test_first_chart_line_has_the_accent_colour(name: str, mode: str) -> None:
     colors = [resolve(v, f"graph-color-{i}") for i in range(1, 9)]
     assert colors[0] == v["primary-color"]
     assert len(set(colors)) == len(colors)
+
+
+@pytest.mark.parametrize(("name", "mode"), CASES)
+def test_toggle_button_icon(name: str, mode: str) -> None:
+    """Weißes Symbol auf dem Knopf; dieselbe Farbe dient als Symbol auf der Karte und im Farbkreis."""
+    v = merged(name, mode)
+    card = surfaces(v)["Karte"]
+    for domain in TOGGLES:
+        button = rgb(resolve(v, f"state-{domain}-color"))
+        circle = tuple(0.2 * c + 0.8 * d for c, d in zip(button, card, strict=True))
+        assert contrast(WHITE, button) >= TEXT_MIN, domain
+        assert contrast(button, card) >= GRAPHIC_MIN, domain
+        assert contrast(button, circle) >= GRAPHIC_MIN, domain  # type: ignore[arg-type]
 
 
 @pytest.mark.parametrize(("name", "mode"), CASES)
