@@ -74,6 +74,9 @@ Nachtglas:
     ha-tooltip-border-radius: "6px"
     # Dialogs have no border setting: a 1px ring in the shadow draws the edge
     dialog-box-shadow: "0 0 0 1px var(--outline-color), 0 24px 64px rgba(0, 0, 0, 0.45)"
+    # Phones show dialogs as sheets. Their frame is square, so the line stops before the round corners
+    wa-shadow-l: "0 -15px 0 -14px var(--outline-color), 0 24px 64px rgba(0, 0, 0, 0.45)"
+    ha-border-radius-2xl: "14px"  # corners of these sheets
     # Edge for the pills of Bubble Card (optional third-party card, ignored otherwise)
     bubble-border: "1px solid var(--ha-card-border-color)"
 
