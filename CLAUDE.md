@@ -16,7 +16,7 @@ Home-Assistant-Theme zur Veröffentlichung über den Marketplace von Home Assist
 - Keine Abrufe aus dem Internet (Schriften, Bilder).
 - Keine privaten Namen, Adressen oder Pfade. Bildschirmfotos nur mit Demodaten.
 - Theme-Namen nach der ersten Veröffentlichung nicht mehr ändern, sie stehen in den Nutzerprofilen.
-- Nicht pushen und nichts veröffentlichen, bevor die Veröffentlichung ausdrücklich freigegeben ist.
+- Nicht pushen und kein Release erstellen ohne ausdrückliche Freigabe für die jeweilige Version.
 - Keine `card-mod-…-yaml`-Schlüssel im Theme, siehe `docs/adr/0003-knoepfe-und-card-mod.md`.
 - card-mod nur in der lokalen Testinstanz verwenden, nie ins Repo legen.
 - Testseiten im echten Home Assistant baut Claude Code zu jeder Testrunde selbst, nur im Dashboard
@@ -25,6 +25,17 @@ Home-Assistant-Theme zur Veröffentlichung über den Marketplace von Home Assist
   Gelöscht werden nur eigene Testseiten. Das Theme spielt der Nutzer selbst ein.
 - Inhalte der Testseiten (Entitäten, Orte, Namen) kommen nie ins Repo.
 - Farben sind fest und eigenständig, siehe `docs/adr/0002-feste-eigene-farben.md`.
+
+## Pflege nach der Veröffentlichung
+
+- Änderungen kommen über Versionen: Fehler als v1.0.x, neue Funktionen als v1.x.0. Jede Version bekommt einen
+  Eintrag im `CHANGELOG.md` und ein volles Release.
+- Keine Co-Author-Zeilen und keine „Generated with …“-Hinweise in Commits, Pull Requests, Releases oder Dateien.
+- Die Git-Historie wird nicht umgeschrieben, kein Force-Push, keine Tags verschieben.
+- Dependabot-Vorschläge nicht selbst übernehmen, sondern im Bericht auflisten.
+- Issues von anderen nur zusammenfassen und mit Empfehlung berichten. Nichts selbst beantworten oder schließen.
+- Das Dashboard „Nachtglas Test“ bleibt bestehen. Neue Testseiten kommen dort hinzu.
+- Den Antrag für den Standardkatalog (`hacs/default`) erst auf ausdrücklichen Auftrag vorbereiten.
 
 ## Stabilitätskriterien
 
