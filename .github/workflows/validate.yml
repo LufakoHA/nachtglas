@@ -14,6 +14,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # the privacy check also reads all commit messages
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
@@ -21,6 +23,7 @@ jobs:
       - run: ruff check .
       - run: ruff format --check .
       - run: pytest
+      - run: python tools/check_privacy.py
 
   hacs:
     name: HACS

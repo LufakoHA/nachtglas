@@ -1,3 +1,5 @@
 #!/bin/sh
-# Sucht vor jedem Commit nach Geheimnissen. Einmalig aktivieren: git config core.hooksPath .githooks
-exec gitleaks git --staged --no-banner --redact
+# Sucht vor jedem Commit nach Geheimnissen und privaten Angaben.
+# Einmalig aktivieren: git config core.hooksPath .githooks
+gitleaks git --staged --no-banner --redact || exit 1
+exec python tools/check_privacy.py
