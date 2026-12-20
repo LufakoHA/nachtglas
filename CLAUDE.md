@@ -16,7 +16,9 @@ Home-Assistant-Theme zur Veröffentlichung über HACS. Ein einziges Produkt: `th
 - Keine Abrufe aus dem Internet (Schriften, Bilder).
 - Keine privaten Namen, Adressen oder Pfade. Bildschirmfotos nur mit Demodaten.
 - Theme-Namen nach der ersten Veröffentlichung nicht mehr ändern, sie stehen in den Nutzerprofilen.
-- Nicht pushen und nichts veröffentlichen, bevor Name und Lizenz freigegeben sind.
+- Nicht pushen und nichts veröffentlichen, bevor die Veröffentlichung ausdrücklich freigegeben ist.
+- card-mod nur in der lokalen Testinstanz verwenden, nie ins Repo legen.
+- Farben sind fest und eigenständig, siehe `docs/adr/0002-feste-eigene-farben.md`.
 
 ## Stabilitätskriterien
 
