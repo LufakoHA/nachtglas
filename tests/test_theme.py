@@ -234,6 +234,19 @@ def test_card_mod_only_in_plus(name: str) -> None:
     assert bool(keys) == ("Plus" in name)
     if keys:
         assert THEMES[name]["card-mod-theme"] == name
+        # „…-yaml“-Schlüssel legen card-mod 4.2.1 ab HA 2026.9 komplett still (card-mod-Issue 617)
+        assert not [k for k in keys if k.endswith("-yaml")]
+
+
+@pytest.mark.parametrize("mode", ["dark", "light"])
+@pytest.mark.parametrize("name", [n for n in NAMES if "Plus" in n])
+def test_plus_edge_is_visible(name: str, mode: str) -> None:
+    """Leuchtrand gegen die Seite; deutlich kräftiger als der normale Kartenrand."""
+    v = merged(name, mode)
+    page = surfaces(v)["Seite"]
+    r, g, b = rgb(v["primary-color"])
+    edge = over(f"rgba({r}, {g}, {b}, {v['nachtglas-edge']})", page)
+    assert contrast(edge, page) >= GRAPHIC_MIN
 
 
 def test_no_external_requests() -> None:

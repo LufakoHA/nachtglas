@@ -1,0 +1,16 @@
+# Tile card with the forecast features: line and bars in the accent colour, without fading
+card_mod:
+  style:
+    hui-card-features $ hui-card-feature $:
+      hui-temperature-forecast-card-feature $ hui-graph-base $: |
+        rect {
+          fill: var(--primary-color) !important;
+        }
+        .line {
+          opacity: 1 !important;
+        }
+      hui-precipitation-forecast-card-feature $: |
+        .mark {
+          fill: var(--primary-color) !important;
+          opacity: 0.85 !important;
+        }

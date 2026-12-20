@@ -487,21 +487,38 @@ Nachtglas Plus:
     - &plus
       ha-card-backdrop-filter: "blur(10px) saturate(1.15)"
       ha-dialog-surface-backdrop-filter: "blur(16px)"
+      # Plain CSS only. Never use card-mod-card-yaml: with card-mod 4.2.1 on Home Assistant 2026.9 and
+      # later it stops every card-mod style on the page (card-mod issue 617).
       card-mod-card: |
         ha-card {
-          --nachtglas-edge: rgba(var(--rgb-primary-color), 0.34);
-          border-color: var(--nachtglas-edge);
+          border-color: rgba(var(--rgb-primary-color), var(--nachtglas-edge));
           box-shadow:
-            inset 0 1px 0 rgba(var(--rgb-primary-color), 0.22),
-            0 0 14px -4px rgba(var(--rgb-primary-color), 0.38);
+            inset 0 1px 0 rgba(var(--rgb-primary-color), 0.30),
+            0 0 18px -2px rgba(var(--rgb-primary-color), var(--nachtglas-glow));
           transition: box-shadow 160ms, border-color 160ms;
         }
         ha-card:hover {
-          --nachtglas-edge: rgba(var(--rgb-primary-color), 0.60);
+          border-color: var(--primary-color);
         }
         ha-card.type-heading,
         ha-card.type-markdown.no-border {
           box-shadow: none;
+        }
+        /* Media card: calm surface instead of the colour Home Assistant takes from the cover */
+        .background > .color-block,
+        .background > .no-img,
+        .background > .image {
+          background-color: var(--card-background-color) !important;
+        }
+        /* Fade the cover, so that text and icons on top of it stay readable */
+        .background:not(.no-image) > .image {
+          opacity: 0.35;
+        }
+        .background > .color-gradient {
+          background-image: linear-gradient(to right, var(--card-background-color), transparent) !important;
+        }
+        .background + .player {
+          color: var(--primary-text-color) !important;
         }
         @media (prefers-reduced-motion: reduce) {
           ha-card { transition: none; }
@@ -512,12 +529,16 @@ Nachtglas Plus:
         - *dark
         - &glass-dark
           ha-card-background: "rgba(12, 26, 36, 0.62)"
+          nachtglas-edge: "0.55"
+          nachtglas-glow: "0.40"
         - *blue-dark
     light:
       <<:
         - *light
         - &glass-light
-          ha-card-background: "rgba(255, 255, 255, 0.82)"
+          ha-card-background: "#FFFFFF"
+          nachtglas-edge: "0.85"
+          nachtglas-glow: "0.35"
         - *blue-light
 
 Nachtglas Plus Mint:

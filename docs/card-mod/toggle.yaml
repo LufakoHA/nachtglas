@@ -1,0 +1,22 @@
+# Tile card with the "toggle" feature: tinted button, edge and icon in the accent colour
+card_mod:
+  style:
+    .: |
+      ha-card {
+        --tile-color: var(--primary-color) !important;
+      }
+    hui-card-features $ hui-card-feature $ hui-toggle-card-feature $:
+      .: |
+        ha-control-button.active {
+          --control-button-icon-color: var(--primary-color) !important;
+          --control-button-background-color: var(--primary-color) !important;
+          --control-button-background-opacity: 0.17 !important;
+          border-radius: var(--feature-border-radius);
+          box-shadow: inset 0 0 0 1px var(--primary-color);
+        }
+      ha-control-switch $: |
+        .switch[checked] .button {
+          background-color: rgba(var(--rgb-primary-color), 0.17) !important;
+          box-shadow: inset 0 0 0 1px var(--primary-color);
+          color: var(--primary-color) !important;
+        }

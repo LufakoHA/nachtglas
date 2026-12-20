@@ -1,0 +1,11 @@
+# Tile or thermostat card with the "climate-hvac-modes" feature: readable selected mode
+card_mod:
+  style:
+    hui-card-features $ hui-card-feature $ hui-climate-hvac-modes-card-feature $ ha-control-select $: |
+      .option.selected {
+        box-shadow: inset 0 0 0 1px var(--control-select-color);
+        color: var(--control-select-color) !important;
+      }
+      .option.selected:before {
+        opacity: 0.17 !important;
+      }
