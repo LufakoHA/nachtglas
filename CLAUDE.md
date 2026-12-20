@@ -19,6 +19,11 @@ Home-Assistant-Theme zur Veröffentlichung über HACS. Ein einziges Produkt: `th
 - Nicht pushen und nichts veröffentlichen, bevor die Veröffentlichung ausdrücklich freigegeben ist.
 - Keine `card-mod-…-yaml`-Schlüssel im Theme, siehe `docs/adr/0003-knoepfe-und-card-mod.md`.
 - card-mod nur in der lokalen Testinstanz verwenden, nie ins Repo legen.
+- Testseiten im echten Home Assistant baut Claude Code zu jeder Testrunde selbst, nur im Dashboard
+  „Nachtglas Test“ (`nachtglas-test`). Andere Dashboards nur lesen und Karten daraus kopieren. Nie Entitäten
+  schalten, nie Automationen, Helfer, Benutzerprofile, Theme-Dateien oder andere Konfiguration ändern.
+  Gelöscht werden nur eigene Testseiten. Das Theme spielt der Nutzer selbst ein.
+- Inhalte der Testseiten (Entitäten, Orte, Namen) kommen nie ins Repo.
 - Farben sind fest und eigenständig, siehe `docs/adr/0002-feste-eigene-farben.md`.
 
 ## Stabilitätskriterien
