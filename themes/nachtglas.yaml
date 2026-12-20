@@ -12,7 +12,7 @@
 #
 # To change an accent, edit only its two small blocks (…-dark / …-light).
 # Every other accent-dependent value refers to var(--primary-color).
-# The accent blocks also hold the status colours.
+# The accent blocks also hold the status colours: accent, OK, warning and error must never look alike.
 
 Nachtglas:
   <<: &base
@@ -366,7 +366,7 @@ Nachtglas Mint:
           primary-color: "#7CF2C8"
           text-primary-color: "#04121A"
           nachtglas-accent-hover: "#B8F8E1"
-          success-color: "#3DDC97"
+          success-color: "#6FDD4A"
           warning-color: "#FFB547"
           error-color: "#FF7A6B"
           graph-color-1: "var(--primary-color)"
@@ -381,7 +381,7 @@ Nachtglas Mint:
           primary-color: "#0A6F5C"
           text-primary-color: "#FFFFFF"
           nachtglas-accent-hover: "#075345"
-          success-color: "#0A6F44"
+          success-color: "#3F6F10"
           warning-color: "#8A5200"
           error-color: "#B93023"
           graph-color-1: "var(--primary-color)"
@@ -397,12 +397,12 @@ Nachtglas Orange:
         - *dark
         - *solid-dark
         - &orange-dark
-          primary-color: "#FFB547"
+          primary-color: "#FF8A3D"
           text-primary-color: "#1A1204"
-          nachtglas-accent-hover: "#FFD08A"
+          nachtglas-accent-hover: "#FFB585"
           success-color: "#3DDC97"
-          warning-color: "#FFB547"
-          error-color: "#FF7A6B"
+          warning-color: "#FFD64A"
+          error-color: "#FF6F91"
           graph-color-1: "var(--primary-color)"
           graph-color-2: "#3FD0FF"
           graph-color-3: "#7CF2C8"
@@ -412,12 +412,12 @@ Nachtglas Orange:
         - *light
         - *solid-light
         - &orange-light
-          primary-color: "#944E00"
+          primary-color: "#A34500"
           text-primary-color: "#FFFFFF"
-          nachtglas-accent-hover: "#703B00"
+          nachtglas-accent-hover: "#7A3300"
           success-color: "#0A6F44"
-          warning-color: "#8A5200"
-          error-color: "#B93023"
+          warning-color: "#6E5C00"
+          error-color: "#B3204E"
           graph-color-1: "var(--primary-color)"
           graph-color-2: "#006E96"
           graph-color-3: "#0A8A72"

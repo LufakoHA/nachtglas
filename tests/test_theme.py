@@ -1,6 +1,8 @@
 """Prüft die Theme-Datei: Aufbau, Vollständigkeit und Kontraste (WCAG AA)."""
 
+import math
 import re
+from itertools import combinations
 from pathlib import Path
 
 import pytest
@@ -15,6 +17,7 @@ NAMES = [f"Nachtglas{plus}{accent}" for plus in ("", " Plus") for accent in ACCE
 CASES = [(name, mode) for name in NAMES for mode in ("dark", "light")]
 TEXT_MIN = 4.5  # WCAG AA, normaler Text
 GRAPHIC_MIN = 3.0  # WCAG AA, Symbole, Bedienelemente, Diagramme
+HUE_MIN = 25  # Grad im OKLCH-Farbkreis zwischen Akzent, OK, Warnung und Fehler
 WHITE: tuple[float, float, float] = (255, 255, 255)
 
 NAMED_COLORS = ["red", "pink", "purple", "deep-purple", "indigo", "blue", "light-blue", "cyan", "teal"]
@@ -49,6 +52,17 @@ def luminance(color: Rgb) -> float:
 def contrast(a: Rgb, b: Rgb) -> float:
     high, low = sorted((luminance(a), luminance(b)), reverse=True)
     return (high + 0.05) / (low + 0.05)
+
+
+def hue(color: Rgb) -> float:
+    """Farbton im OKLCH-Farbraum; er entspricht dem gesehenen Unterschied besser als HSL."""
+    r, g, b = (c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4 for c in (x / 255 for x in color))
+    long = math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b)
+    medium = math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b)
+    short = math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b)
+    a = 1.9779984951 * long - 2.4285922050 * medium + 0.4505937099 * short
+    b2 = 0.0259040371 * long + 0.7827717662 * medium - 0.8086757660 * short
+    return math.degrees(math.atan2(b2, a)) % 360
 
 
 def resolve(values: dict[str, str], key: str) -> str:
@@ -184,6 +198,18 @@ def test_first_chart_line_has_the_accent_colour(name: str, mode: str) -> None:
     colors = [resolve(v, f"graph-color-{i}") for i in range(1, 9)]
     assert colors[0] == v["primary-color"]
     assert len(set(colors)) == len(colors)
+
+
+@pytest.mark.parametrize(("name", "mode"), CASES)
+def test_accent_and_status_colours_differ(name: str, mode: str) -> None:
+    v = merged(name, mode)
+    hues = {k: hue(rgb(resolve(v, f"{k}-color"))) for k in ("primary", "success", "warning", "error")}
+    bad = [
+        f"{a}/{b}: {distance:.0f} Grad"
+        for a, b in combinations(hues, 2)
+        if (distance := min((hues[a] - hues[b]) % 360, (hues[b] - hues[a]) % 360)) < HUE_MIN
+    ]
+    assert not bad, bad
 
 
 @pytest.mark.parametrize("name", NAMES)
