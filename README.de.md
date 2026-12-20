@@ -20,26 +20,40 @@ Flächen, eine Akzentfarbe, feine Leuchtkanten und klare Zustandsfarben. Ein hel
 
 ## Installation
 
-### Über HACS
+Benötigt Home Assistant **2026.5** oder neuer. Geprüft mit 2026.12.
 
-1. HACS öffnen, dann im Drei-Punkte-Menü **Benutzerdefinierte Repositories** wählen.
-2. `https://github.com/LufakoHA/nachtglas` mit dem Typ **Theme** hinzufügen.
-3. Nach **Nachtglas** suchen und herunterladen.
-4. Prüfen, ob die `configuration.yaml` Themes lädt (siehe unten).
+Die `configuration.yaml` muss Themes laden. Fehlen diese Zeilen, ergänze sie und starte Home Assistant
+einmal neu:
+
+```yaml
+frontend:
+  themes: !include_dir_merge_named themes
+```
+
+### Über den Marketplace (ab Home Assistant 2026.11)
+
+Der Marketplace ist fest eingebaut, HACS brauchst du nicht mehr.
+
+1. **Einstellungen > Marketplace** öffnen und **Über Link hinzufügen** wählen.
+2. `https://github.com/LufakoHA/nachtglas` eintragen. Als Typ muss **Design** stehen. Beim ersten Mal fragt
+   Home Assistant nach einer Verbindung zu GitHub.
+3. **Nachtglas** öffnen und **Installieren** wählen. Home Assistant lädt die Designs danach selbst neu.
+4. Taucht Nachtglas im Profil nicht auf: unter **Einstellungen > Werkzeuge > YAML** die **Designs** neu laden.
+
+Schneller geht es mit diesem Link: [Nachtglas in meinem Home Assistant hinzufügen](https://my.home-assistant.io/redirect/hacs_repository/?owner=LufakoHA&repository=nachtglas&category=theme).
+
+### Mit HACS (nur Home Assistant 2026.5 bis 2026.10)
+
+HACS öffnen, im Drei-Punkte-Menü **Benutzerdefinierte Repositories** wählen, die Adresse von oben mit dem
+Typ **Theme** hinzufügen und **Nachtglas** herunterladen.
 
 ### Von Hand
 
 1. [`themes/nachtglas.yaml`](https://github.com/LufakoHA/nachtglas/blob/main/themes/nachtglas.yaml) nach `config/themes/nachtglas.yaml` kopieren.
-2. In der `configuration.yaml` muss stehen:
+2. Unter **Einstellungen > Werkzeuge > YAML** auf **Konfiguration prüfen** klicken, dann dort die
+   **Designs** neu laden.
 
-   ```yaml
-   frontend:
-     themes: !include_dir_merge_named themes
-   ```
-
-3. Wenn du diese Zeilen ergänzen musstest: unter **Einstellungen > Werkzeuge > YAML** auf
-   **Konfiguration prüfen** klicken, dann neu starten. Sonst genügt dort **Designs** unter
-   „YAML-Konfiguration neu laden“.
+Wechselst du später zum Marketplace, lösche zuerst diese Datei. Sonst ist das Theme doppelt vorhanden.
 
 ## Aktivieren
 
@@ -151,7 +165,7 @@ Es wird nichts heruntergeladen.
 ## Eigene Farben
 
 Alle Farben stehen in einer Datei und werden über YAML-Anker geteilt. Für einen anderen Akzent änderst
-du seine zwei Blöcke, zum Beispiel `&blue-dark` und `&blue-light`. Ein HACS-Update überschreibt deine
+du seine zwei Blöcke, zum Beispiel `&blue-dark` und `&blue-light`. Ein Update überschreibt deine
 Änderungen. Arbeite deshalb mit einer umbenannten Kopie der Datei und der Themes darin.
 
 ## Bekannte Grenzen

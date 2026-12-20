@@ -1,5 +1,6 @@
 """Prüft die Theme-Datei: Aufbau, Vollständigkeit und Kontraste (WCAG AA)."""
 
+import json
 import math
 import re
 from itertools import combinations
@@ -299,3 +300,11 @@ def test_alarm_snippet_survives_rebuilt_buttons() -> None:
     path = next(p for p in SNIPPETS if p.stem == "alarm")
     selectors = yaml.safe_load(path.read_text(encoding="utf-8"))["card_mod"]["style"]
     assert all("ha-control-select $" not in selector for selector in selectors)
+
+
+def test_minimum_version_is_documented() -> None:
+    version = json.loads((ROOT / "hacs.json").read_text(encoding="utf-8"))["homeassistant"]
+    for readme in ("README.md", "README.de.md"):
+        assert f"Home Assistant **{version.removesuffix('.0')}**" in (ROOT / readme).read_text(
+            encoding="utf-8"
+        )

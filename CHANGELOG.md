@@ -13,6 +13,7 @@ visible redesign, patch = colour or contrast fix.
   optional and adds a calm media card.
 - Automated checks: file structure, WCAG AA contrast, no external requests.
 - Card snippets for card-mod: tinted toggle button, thermostat and alarm modes, weather tile.
+- Installation through the built-in Marketplace; requires Home Assistant 2026.5.
 - Privacy check for files, image metadata and commit messages.
 
 ### Changed

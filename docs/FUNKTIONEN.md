@@ -56,7 +56,8 @@ Nachtglas ändert nur das Aussehen von Home Assistant. Es steuert keine Geräte 
 - **Ergebnis:** Alle Tests grün. Ein zu schwacher Kontrast nennt Farbe, Fläche und Wert.
 - **Datenschutz:** `python tools/check_privacy.py` sucht in Dateien, Bild-Metadaten und Commit-Texten nach
   privaten Angaben. Eigene Namen stehen lokal in `.private-words`. Läuft auch vor jedem Commit.
-- **Automatisch:** GitHub Actions prüft bei jedem Push, dazu läuft die HACS-Prüfung.
+- **Automatisch:** GitHub Actions prüft bei jedem Push, dazu läuft die HACS-Prüfung. Auf
+  deren Regeln baut auch der Marketplace auf.
 
 ## Vorschau und Bildschirmfotos
 

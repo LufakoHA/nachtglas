@@ -19,25 +19,39 @@ accent colour, fine luminous edges and clear status colours. Light mode included
 
 ## Installation
 
-### HACS
+Requires Home Assistant **2026.5** or newer. Tested with 2026.12.
 
-1. Open HACS, then the three-dot menu > **Custom repositories**.
-2. Add `https://github.com/LufakoHA/nachtglas` with the type **Theme**.
-3. Search for **Nachtglas** and download it.
-4. Make sure your `configuration.yaml` loads themes (see below).
+Your `configuration.yaml` must load themes. If these lines are missing, add them and restart Home Assistant
+once:
+
+```yaml
+frontend:
+  themes: !include_dir_merge_named themes
+```
+
+### Marketplace (Home Assistant 2026.11 and newer)
+
+The Marketplace is built in, you no longer need HACS.
+
+1. Open **Settings > Marketplace** and choose **Add from link**.
+2. Enter `https://github.com/LufakoHA/nachtglas`. The type must be **Theme**. The first time, Home Assistant
+   asks you to connect GitHub.
+3. Open **Nachtglas** and choose **Install**. Home Assistant then reloads the themes by itself.
+4. If Nachtglas does not show up in your profile, run the action `frontend.reload_themes`.
+
+Shortcut: [Add Nachtglas to my Home Assistant](https://my.home-assistant.io/redirect/hacs_repository/?owner=LufakoHA&repository=nachtglas&category=theme).
+
+### HACS (only Home Assistant 2026.5 to 2026.10)
+
+Open HACS, choose **Custom repositories** in the three-dot menu, add the address above with the type
+**Theme** and download **Nachtglas**.
 
 ### Manual
 
 1. Copy [`themes/nachtglas.yaml`](https://github.com/LufakoHA/nachtglas/blob/main/themes/nachtglas.yaml) to `config/themes/nachtglas.yaml`.
-2. Make sure your `configuration.yaml` contains:
+2. Run the action `frontend.reload_themes`.
 
-   ```yaml
-   frontend:
-     themes: !include_dir_merge_named themes
-   ```
-
-3. If you had to add these lines, check the configuration and restart Home Assistant. Otherwise run the
-   action `frontend.reload_themes`.
+If you switch to the Marketplace later, delete this file first. Otherwise the theme exists twice.
 
 ## Activate
 
@@ -149,7 +163,7 @@ Assistant. Nothing is downloaded.
 ## Custom colours
 
 All colours live in one file and are shared through YAML anchors. To change an accent, edit its two
-blocks, for example `&blue-dark` and `&blue-light`. A HACS update overwrites your changes, so keep a
+blocks, for example `&blue-dark` and `&blue-light`. An update overwrites your changes, so keep a
 renamed copy of the file and of the themes in it.
 
 ## Known limits

@@ -3,7 +3,7 @@
 ## Ziel
 
 Ein dunkles, ruhiges Home-Assistant-Theme mit einer Akzentfarbe, dezenten Leuchtkanten und klaren
-Zustandsfarben. Es ist öffentlich, über HACS installierbar und läuft ohne Zusatzpakete.
+Zustandsfarben. Es ist öffentlich, über den Marketplace (früher HACS) installierbar und läuft ohne Zusatzpakete.
 
 ## Farbgrundlage
 
@@ -14,8 +14,8 @@ Farben und folgt späteren Änderungen am HUD nicht. Siehe [ADR 0002](adr/0002-f
 
 1. Theme, Varianten, Prüfungen, Vorschau, Dokumentation (umgesetzt)
 2. Test in einer echten Installation und Nacharbeit (umgesetzt, zweite Testrunde offen)
-3. Veröffentlichung auf GitHub und als eigenes HACS-Repository
-4. Optional: Aufnahme in die HACS-Standardliste
+3. Veröffentlichung auf GitHub und Installation über den Marketplace
+4. Optional: Aufnahme in den Standardkatalog (hacs/default)
 
 ## Entschieden
 
@@ -26,4 +26,4 @@ Farben und folgt späteren Änderungen am HUD nicht. Siehe [ADR 0002](adr/0002-f
 ## Offene Punkte
 
 - Freigabe der Veröffentlichung
-- Aufnahme in die HACS-Standardliste (optional)
+- Aufnahme in den Standardkatalog (hacs/default) (optional)

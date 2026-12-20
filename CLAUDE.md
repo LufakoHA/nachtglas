@@ -1,6 +1,6 @@
 # Nachtglas
 
-Home-Assistant-Theme zur Veröffentlichung über HACS. Ein einziges Produkt: `themes/nachtglas.yaml`.
+Home-Assistant-Theme zur Veröffentlichung über den Marketplace von Home Assistant (früher HACS). Ein einziges Produkt: `themes/nachtglas.yaml`.
 
 ## Architektur
 
@@ -11,7 +11,7 @@ Home-Assistant-Theme zur Veröffentlichung über HACS. Ein einziges Produkt: `th
 ## Regeln
 
 - Das Grund-Theme nutzt nur HA-Theme-Variablen. card-mod darf nur in den Plus-Varianten vorkommen.
-- HACS verwaltet genau eine Theme-Datei. Keine zweite Datei in `themes/` anlegen.
+- Der Marketplace verwaltet genau eine Theme-Datei. Keine zweite Datei in `themes/` anlegen.
 - Ein Schlüssel darf in eingebundenen Ankern nicht doppelt vorkommen, sonst warnt Home Assistant.
 - Keine Abrufe aus dem Internet (Schriften, Bilder).
 - Keine privaten Namen, Adressen oder Pfade. Bildschirmfotos nur mit Demodaten.
