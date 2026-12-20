@@ -13,8 +13,8 @@ Farben und folgt späteren Änderungen am HUD nicht. Siehe [ADR 0002](adr/0002-f
 ## Phasen
 
 1. Theme, Varianten, Prüfungen, Vorschau, Dokumentation (umgesetzt)
-2. Test in einer echten Installation und Nacharbeit (umgesetzt, zweite Testrunde offen)
-3. Veröffentlichung auf GitHub und Installation über den Marketplace
+2. Test in einer echten Installation und Nacharbeit (umgesetzt)
+3. Veröffentlichung auf GitHub und Installation über den Marketplace (Version 1.0.0)
 4. Optional: Aufnahme in den Standardkatalog (hacs/default)
 
 ## Entschieden
@@ -25,5 +25,4 @@ Farben und folgt späteren Änderungen am HUD nicht. Siehe [ADR 0002](adr/0002-f
 
 ## Offene Punkte
 
-- Freigabe der Veröffentlichung
 - Aufnahme in den Standardkatalog (hacs/default) (optional)

@@ -19,7 +19,7 @@ accent colour, fine luminous edges and clear status colours. Light mode included
 
 ## Installation
 
-Requires Home Assistant **2026.5** or newer. Tested with 2026.12.
+Requires Home Assistant **2026.5** or newer, tested with Home Assistant 2026.12.
 
 Your `configuration.yaml` must load themes. If these lines are missing, add them and restart Home Assistant
 once:
@@ -178,6 +178,11 @@ renamed copy of the file and of the themes in it.
 - **Dialogs on phones** slide in from the bottom. Their fine edge runs only along the top, between the round
   corners.
 - **The theme fonts** only appear if they are installed on the device, see [Fonts](#fonts).
+
+## Security
+
+Please report security problems privately, see
+[SECURITY.md](https://github.com/LufakoHA/nachtglas/blob/main/SECURITY.md).
 
 ## License
 

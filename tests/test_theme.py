@@ -308,3 +308,17 @@ def test_minimum_version_is_documented() -> None:
         assert f"Home Assistant **{version.removesuffix('.0')}**" in (ROOT / readme).read_text(
             encoding="utf-8"
         )
+
+
+def test_workflow_is_pinned_and_read_only() -> None:
+    text = (ROOT / ".github" / "workflows" / "validate.yml").read_text(encoding="utf-8")
+    used = re.findall(r"uses: (\S+)", text)
+    assert used and all(re.search(r"@(sha256:[0-9a-f]{64}|[0-9a-f]{40})$", action) for action in used)
+    assert yaml.safe_load(text)["permissions"] == {"contents": "read"}
+    assert "pull_request_target" not in text and "secrets." not in text
+
+
+@pytest.mark.parametrize("path", [THEME_FILE, *SNIPPETS], ids=lambda p: p.stem)
+def test_no_external_resources_or_scripts(path: Path) -> None:
+    text = path.read_text(encoding="utf-8")
+    assert not re.search(r"https?:|//[a-z]|url\(|@import|<script|javascript:|\{[{%]", text, re.I)

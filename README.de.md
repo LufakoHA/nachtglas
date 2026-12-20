@@ -20,7 +20,7 @@ Flächen, eine Akzentfarbe, feine Leuchtkanten und klare Zustandsfarben. Ein hel
 
 ## Installation
 
-Benötigt Home Assistant **2026.5** oder neuer. Geprüft mit 2026.12.
+Benötigt Home Assistant **2026.5** oder neuer, getestet mit Home Assistant 2026.12.
 
 Die `configuration.yaml` muss Themes laden. Fehlen diese Zeilen, ergänze sie und starte Home Assistant
 einmal neu:
@@ -179,6 +179,11 @@ du seine zwei Blöcke, zum Beispiel `&blue-dark` und `&blue-light`. Ein Update �
 - **Farbige Lampen** zeigen ihre echte Farbe statt des Akzents.
 - **Dialoge am Handy** gleiten von unten herein. Der feine Rand läuft dort nur oben zwischen den runden Ecken.
 - **Die Hausschriften** erscheinen nur, wenn sie auf dem Gerät installiert sind, siehe [Schriften](#schriften).
+
+## Sicherheit
+
+Sicherheitsprobleme bitte privat melden, siehe
+[SECURITY.md](https://github.com/LufakoHA/nachtglas/blob/main/SECURITY.md).
 
 ## Lizenz
 

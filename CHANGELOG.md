@@ -4,23 +4,18 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 [Semantic Versioning](https://semver.org/): major = theme renamed or removed, minor = new variant or
 visible redesign, patch = colour or contrast fix.
 
-## [Unreleased]
+## [1.0.0] - 2026-12-20
+
+First release. Requires Home Assistant 2026.5, tested with Home Assistant 2026.12.
 
 ### Added
 
 - Theme **Nachtglas** with dark and light mode and the accents blue (default), mint, orange and violet.
-- **Plus** variants with glowing edges and glass effect, also for Mushroom and Bubble Card. card-mod is
-  optional and adds a calm media card.
-- Automated checks: file structure, WCAG AA contrast, no external requests.
-- Card snippets for card-mod: tinted toggle button, thermostat and alarm modes, weather tile.
-- Installation through the built-in Marketplace; requires Home Assistant 2026.5.
-- Privacy check for files, image metadata and commit messages.
-
-### Changed
-
-- Light mode: cooler background, pure white cards, clearly visible edges, darker secondary text.
+- **Plus** variants with a subtle glowing edge and glass effect, also for Mushroom and Bubble Card. The
+  strength is adjustable in one place. card-mod is optional and adds a calm media card.
 - Every accent has its own OK, warning and error colours, so they never look like the accent.
-- The first chart line uses the accent colour.
 - Toggles use a darker accent tone, so that the white icon stays readable.
 - Dialogs have a fine edge, on phones along the top.
-- Plus: subtle glowing edge of the same strength on every card, adjustable in one place.
+- Card snippets for card-mod: tinted toggle button, thermostat and alarm modes, weather tile.
+- Installation through the built-in Marketplace of Home Assistant.
+- Automated checks: file structure, WCAG AA contrast, no external requests, no private data.
