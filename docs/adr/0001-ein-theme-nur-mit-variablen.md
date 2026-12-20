@@ -9,7 +9,7 @@ Status: angenommen (19.12.2026)
 - Jede Variante enthält `modes` für dunkel und hell. Home Assistant bietet dann im Profil die Wahl
   zwischen Automatik, dunkel und hell, statt die Themenliste zu verdoppeln.
 - Akzentabhängige Werte verweisen auf `var(--primary-color)`. Ein neuer Akzent braucht nur zwei Blöcke.
-- Leuchtränder liegen in eigenen Plus-Varianten, weil nur card-mod den Stil der Karten ändern kann.
+- Leuchtränder liegen in eigenen Plus-Varianten (seit [ADR 0004](0004-leuchtrand-ueber-variablen.md) ohne card-mod).
 - Die Vorschau nutzt das echte HA-Frontend mit Demodaten, keine nachgebaute Seite.
 
 ## Folgen

@@ -15,7 +15,7 @@ accent colour, fine luminous edges and clear status colours. Light mode included
 - Covers cards, header, sidebar, switches, sliders, dialogs, history, charts and the energy dashboard
 - Text colours checked against WCAG AA (4.5:1), icons and chart colours against 3:1
 - No requests to the internet: no web fonts, no remote images
-- Optional **Plus** variants with glowing edges and glass, using card-mod
+- Optional **Plus** variants with glowing edges and glass
 
 ## Installation
 
@@ -62,7 +62,7 @@ data:
 | `Nachtglas Mint` | Mint | not needed |
 | `Nachtglas Orange` | Orange | not needed |
 | `Nachtglas Violet` | Violet | not needed |
-| `Nachtglas Plus`, `… Plus Mint`, `… Plus Orange`, `… Plus Violet` | as above | recommended |
+| `Nachtglas Plus`, `… Plus Mint`, `… Plus Orange`, `… Plus Violet` | as above | optional |
 
 | Mint | Orange | Violet |
 |---|---|---|
@@ -70,11 +70,27 @@ data:
 
 ### Plus and card-mod
 
-The Plus variants give every card a glowing edge in the accent colour, and the media card a calm surface
-instead of the colour from the cover. This needs
-[card-mod](https://github.com/thomasloven/lovelace-card-mod), which you install separately through HACS.
-Tested with card-mod 4.2.1. Without card-mod the Plus variants still work; only these two effects are
-missing. Blur effects can slow down older tablets. Use the normal variants there.
+The Plus variants give every card a subtle glowing edge in the accent colour. This needs no add-on. With
+[card-mod](https://github.com/thomasloven/lovelace-card-mod), which you install separately, the media card
+also gets a calm surface instead of the colour from the cover, and the edge becomes stronger when you point
+at a card. Tested with card-mod 4.2.1. Blur effects can slow down older tablets. Use the normal variants
+there.
+
+These cards get the glowing edge:
+
+| Cards | Glowing edge |
+|---|---|
+| Home Assistant cards and badges | yes |
+| [Mushroom](https://github.com/piitaya/lovelace-mushroom), chips included | yes (tested with 5.4.0) |
+| [Bubble Card](https://github.com/Clooos/Bubble-Card): button, climate, media | yes (tested with 3.4.3); separators and the pop-up frame are left out on purpose |
+| Other cards built on `ha-card` | yes |
+| Headings, titles and cards without a frame | no |
+| Cards inside `vertical-stack-in-card` | only the stack as a whole |
+| Cards with their own edge or shadow (for example through `card_mod`) | no, your setting wins |
+
+**Change the strength:** all values are in one place in the theme file, under "Glow of every card":
+`nachtglas-glow-width` (size), `nachtglas-glow-dark` and `-light` (glow), `nachtglas-edge-dark` and `-light`
+(edge).
 
 ![Plus variant, dark](https://raw.githubusercontent.com/LufakoHA/nachtglas/main/docs/images/plus-dark.png)
 

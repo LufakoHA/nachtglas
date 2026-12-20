@@ -497,6 +497,10 @@ Nachtglas Plus:
       nachtglas-edge-light: "0.72"
       nachtglas-glow-edge: "rgba(var(--rgb-primary-color), var(--nachtglas-edge))"
       nachtglas-glow-shadow: "0 0 var(--nachtglas-glow-width) rgba(var(--rgb-primary-color), var(--nachtglas-glow))"
+      # Bubble Card draws its pills itself. Its pop-ups keep the neutral edge of dialogs
+      bubble-box-shadow: "var(--nachtglas-glow-shadow)"
+      bubble-separator-box-shadow: "none"
+      bubble-pop-up-border: "1px solid var(--outline-color)"
       ha-card-backdrop-filter: "blur(10px) saturate(1.15)"
       ha-dialog-surface-backdrop-filter: "blur(16px)"
       # Plain CSS only. Never use card-mod-card-yaml: with card-mod 4.2.1 on Home Assistant 2026.9 and

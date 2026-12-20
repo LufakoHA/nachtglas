@@ -252,11 +252,14 @@ def test_plus_edge_is_visible(name: str, mode: str) -> None:
 
 @pytest.mark.parametrize("name", [n for n in NAMES if "Plus" in n])
 def test_plus_glow_is_made_of_variables(name: str) -> None:
-    """Der Leuchtrand kommt nur aus Variablen, nicht aus card-mod."""
+    """Mushroom-Chips und Bubble Card bekommen den Leuchtrand nur über Variablen, nicht über card-mod."""
     dark, light = merged(name, "dark"), merged(name, "light")
     for v in (dark, light):
         assert resolve(v, "ha-card-border-color") == v["nachtglas-glow-edge"]
-        assert resolve(v, "ha-card-box-shadow") == v["nachtglas-glow-shadow"]
+        assert (
+            resolve(v, "ha-card-box-shadow") == resolve(v, "bubble-box-shadow") == v["nachtglas-glow-shadow"]
+        )
+        assert "var(--ha-card-border-color)" in v["bubble-border"]
         assert "inset" not in v["nachtglas-glow-shadow"]  # kein zweiter innerer Schein
         assert "box-shadow" not in v["card-mod-card"]
     assert float(resolve(light, "nachtglas-glow")) < float(resolve(dark, "nachtglas-glow"))

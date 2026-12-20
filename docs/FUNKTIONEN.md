@@ -27,12 +27,18 @@ Nachtglas ändert nur das Aussehen von Home Assistant. Es steuert keine Geräte 
 ## Plus-Varianten
 
 - **Wozu:** Leuchtränder um Karten, ruhige Medienkarte, im dunklen Modus durchscheinende Flächen.
-- **Aufruf:** Design „Nachtglas Plus …“ wählen, card-mod über HACS installieren.
-- **Einstellungen:** `nachtglas-edge` (Rand) und `nachtglas-glow` (Schein) in den Blöcken `&glass-…`,
-  jeweils 0 bis 1.
-- **Grenzen:** Ohne card-mod fehlen nur diese Effekte. Karten ohne `ha-card` bleiben unverändert.
+- **Aufruf:** Design „Nachtglas Plus …“ wählen. card-mod ist optional (ruhige Medienkarte, Maus-Effekt).
+- **Einstellungen:** alle an einer Stelle im Block `&plus`, gültig für alle vier Plus-Varianten:
+  `nachtglas-glow-width` (Weite, 10 px), `nachtglas-glow-dark`/`-light` (Schein, 22 %/14 %) und
+  `nachtglas-edge-dark`/`-light` (Rand, 65 %/72 %). Hell braucht der Rand mindestens 71 %, sonst fällt er
+  unter den Kontrast 3:1.
+- **Aufbau:** Der Leuchtrand besteht nur aus Variablen (`ha-card-border-color`, `ha-card-box-shadow`,
+  `bubble-box-shadow`). Mushroom und Bubble Card übernehmen sie. Siehe [ADR 0004](adr/0004-leuchtrand-ueber-variablen.md).
+- **Grenzen:** Karten mit eigenem Rand oder Schatten behalten ihn. In `vertical-stack-in-card` leuchtet nur
+  der Stapel. Trenner und Pop-up-Rahmen der Bubble Card bleiben ohne Schein.
   `card-mod-…-yaml`-Schlüssel sind tabu, siehe [ADR 0003](adr/0003-knoepfe-und-card-mod.md).
-- **Fehlerbilder:** Kein Schein: prüfen, ob card-mod geladen ist, dann die Seite neu laden.
+- **Fehlerbilder:** Kein Leuchtrand: prüfen, ob die Ansicht ein eigenes Design hat, dann den Frontend-Cache leeren.
+  Medienkarte in Cover-Farbe: prüfen, ob card-mod geladen ist.
 
 ## Vorlagen für einzelne Karten
 

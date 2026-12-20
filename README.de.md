@@ -16,7 +16,7 @@ Flächen, eine Akzentfarbe, feine Leuchtkanten und klare Zustandsfarben. Ein hel
   Energie-Dashboard
 - Textfarben nach WCAG AA geprüft (4,5:1), Symbole und Diagrammfarben mit 3:1
 - Keine Abrufe aus dem Internet: keine Web-Schriften, keine fremden Bilder
-- Auf Wunsch **Plus**-Varianten mit Leuchträndern und Glas-Effekt über card-mod
+- Auf Wunsch **Plus**-Varianten mit Leuchträndern und Glas-Effekt
 
 ## Installation
 
@@ -64,7 +64,7 @@ data:
 | `Nachtglas Mint` | Mint | nicht nötig |
 | `Nachtglas Orange` | Orange | nicht nötig |
 | `Nachtglas Violet` | Violett | nicht nötig |
-| `Nachtglas Plus`, `… Plus Mint`, `… Plus Orange`, `… Plus Violet` | wie oben | empfohlen |
+| `Nachtglas Plus`, `… Plus Mint`, `… Plus Orange`, `… Plus Violet` | wie oben | optional |
 
 | Mint | Orange | Violett |
 |---|---|---|
@@ -72,11 +72,27 @@ data:
 
 ### Plus und card-mod
 
-Die Plus-Varianten geben jeder Karte einen leuchtenden Rand in der Akzentfarbe und der Medienkarte eine
-ruhige Fläche statt der Farbe aus dem Cover. Dafür brauchst du
-[card-mod](https://github.com/thomasloven/lovelace-card-mod), das du getrennt über HACS installierst.
-Geprüft mit card-mod 4.2.1. Ohne card-mod funktionieren die Plus-Varianten trotzdem, nur diese beiden
-Effekte fehlen. Unschärfe-Effekte können ältere Tablets bremsen. Nimm dort die normalen Varianten.
+Die Plus-Varianten geben jeder Karte einen dezent leuchtenden Rand in der Akzentfarbe. Das geht ohne
+Zusatzpaket. Mit [card-mod](https://github.com/thomasloven/lovelace-card-mod), das du getrennt
+installierst, bekommt die Medienkarte zusätzlich eine ruhige Fläche statt der Farbe aus dem Cover, und der
+Rand wird kräftiger, wenn du mit der Maus auf eine Karte zeigst. Geprüft mit card-mod 4.2.1.
+Unschärfe-Effekte können ältere Tablets bremsen. Nimm dort die normalen Varianten.
+
+Den Leuchtrand bekommen:
+
+| Karten | Leuchtrand |
+|---|---|
+| Karten von Home Assistant und Plaketten (Badges) | ja |
+| [Mushroom](https://github.com/piitaya/lovelace-mushroom), auch die Chips | ja (geprüft mit 5.4.0) |
+| [Bubble Card](https://github.com/Clooos/Bubble-Card): Knopf, Klima, Medien | ja (geprüft mit 3.4.3); Trenner und Pop-up-Rahmen bewusst nicht |
+| Andere Karten, die auf `ha-card` aufbauen | ja |
+| Überschriften, Titel und Karten ohne Rahmen | nein |
+| Karten in `vertical-stack-in-card` | nur der Stapel als Ganzes |
+| Karten mit eigenem Rand oder Schatten (z. B. über `card_mod`) | nein, deine Einstellung hat Vorrang |
+
+**Stärke ändern:** Alle Werte stehen in der Theme-Datei an einer Stelle, unter „Glow of every card“:
+`nachtglas-glow-width` (Weite), `nachtglas-glow-dark` und `-light` (Schein), `nachtglas-edge-dark` und
+`-light` (Rand).
 
 ![Plus-Variante, dunkel](https://raw.githubusercontent.com/LufakoHA/nachtglas/main/docs/images/plus-dark.png)
 
