@@ -154,8 +154,6 @@ Nachtglas:
           card-background-color: "#0A1620"
           clear-background-color: "#05080C"
           lovelace-background: "radial-gradient(ellipse at 50% 0%, #0B1E2A 0%, #05080C 62%) fixed"
-          ha-card-border-color: "#1E3A48"
-          ha-card-box-shadow: "inset 0 1px 0 rgba(var(--rgb-primary-color), 0.10)"
           divider-color: "#16303D"
           outline-color: "#2A5368"
           outline-hover-color: "#7FA3B5"
@@ -245,6 +243,8 @@ Nachtglas:
           energy-water-color: "#3FD0FF"
         - &solid-dark
           ha-card-background: "rgba(12, 26, 36, 0.78)"
+          ha-card-border-color: "#1E3A48"
+          ha-card-box-shadow: "inset 0 1px 0 rgba(var(--rgb-primary-color), 0.10)"
         - &blue-dark
           primary-color: "#3FD0FF"
           text-primary-color: "#04121A"
@@ -266,8 +266,6 @@ Nachtglas:
           card-background-color: "#FFFFFF"
           clear-background-color: "#FFFFFF"
           lovelace-background: "radial-gradient(ellipse at 50% 0%, #EDF2F5 0%, #E6ECF0 62%) fixed"
-          ha-card-border-color: "#6A8592"
-          ha-card-box-shadow: "0 1px 2px rgba(11, 30, 42, 0.10)"
           divider-color: "#B9CAD3"
           outline-color: "#6A8592"
           outline-hover-color: "#557888"
@@ -357,6 +355,8 @@ Nachtglas:
           energy-water-color: "#00809E"
         - &solid-light
           ha-card-background: "#FFFFFF"
+          ha-card-border-color: "#6A8592"
+          ha-card-box-shadow: "0 1px 2px rgba(11, 30, 42, 0.10)"
         - &blue-light
           primary-color: "#006A91"
           text-primary-color: "#FFFFFF"
@@ -479,8 +479,9 @@ Nachtglas Violet:
           graph-color-4: "#006E96"
 
 # ---------------------------------------------------------------------------------------------
-# Plus variants: the same colours plus glowing edges and glass. They need the optional card-mod
-# add-on; without it they look like the variants above (the card-mod-… keys are ignored).
+# Plus variants: the same colours plus glowing edges and glass. The glow is made of theme variables
+# only. The optional card-mod add-on adds the calm media card and the hover effect; without it the
+# card-mod-… keys are ignored.
 # ---------------------------------------------------------------------------------------------
 
 Nachtglas Plus:
@@ -488,24 +489,24 @@ Nachtglas Plus:
   <<:
     - *base
     - &plus
+      # --- Glow of every card: adjust it here, for all Plus variants at once
+      nachtglas-glow-width: "10px"
+      nachtglas-glow-dark: "0.22"  # strength of the glow, 0 = off
+      nachtglas-glow-light: "0.14"
+      nachtglas-edge-dark: "0.65"  # strength of the edge
+      nachtglas-edge-light: "0.72"
+      nachtglas-glow-edge: "rgba(var(--rgb-primary-color), var(--nachtglas-edge))"
+      nachtglas-glow-shadow: "0 0 var(--nachtglas-glow-width) rgba(var(--rgb-primary-color), var(--nachtglas-glow))"
       ha-card-backdrop-filter: "blur(10px) saturate(1.15)"
       ha-dialog-surface-backdrop-filter: "blur(16px)"
       # Plain CSS only. Never use card-mod-card-yaml: with card-mod 4.2.1 on Home Assistant 2026.9 and
       # later it stops every card-mod style on the page (card-mod issue 617).
       card-mod-card: |
         ha-card {
-          border-color: rgba(var(--rgb-primary-color), var(--nachtglas-edge));
-          box-shadow:
-            inset 0 1px 0 rgba(var(--rgb-primary-color), 0.30),
-            0 0 18px -2px rgba(var(--rgb-primary-color), var(--nachtglas-glow));
-          transition: box-shadow 160ms, border-color 160ms;
+          transition: border-color 160ms;
         }
         ha-card:hover {
           border-color: var(--primary-color);
-        }
-        ha-card.type-heading,
-        ha-card.type-markdown.no-border {
-          box-shadow: none;
         }
         /* Media card: calm surface instead of the colour Home Assistant takes from the cover */
         .background > .color-block,
@@ -532,16 +533,20 @@ Nachtglas Plus:
         - *dark
         - &glass-dark
           ha-card-background: "rgba(12, 26, 36, 0.62)"
-          nachtglas-edge: "0.55"
-          nachtglas-glow: "0.40"
+          ha-card-border-color: "var(--nachtglas-glow-edge)"
+          ha-card-box-shadow: "var(--nachtglas-glow-shadow)"
+          nachtglas-edge: "var(--nachtglas-edge-dark)"
+          nachtglas-glow: "var(--nachtglas-glow-dark)"
         - *blue-dark
     light:
       <<:
         - *light
         - &glass-light
           ha-card-background: "#FFFFFF"
-          nachtglas-edge: "0.85"
-          nachtglas-glow: "0.35"
+          ha-card-border-color: "var(--nachtglas-glow-edge)"
+          ha-card-box-shadow: "var(--nachtglas-glow-shadow)"
+          nachtglas-edge: "var(--nachtglas-edge-light)"
+          nachtglas-glow: "var(--nachtglas-glow-light)"
         - *blue-light
 
 Nachtglas Plus Mint:

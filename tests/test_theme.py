@@ -190,6 +190,7 @@ def test_light_mode_edges_are_visible(name: str) -> None:
         f"{key} auf {area}: {value:.2f}"
         for key in ("ha-card-border-color", "outline-color")
         for area in ("Seite", "Verlauf", "Karte")
+        if not ("Plus" in name and key == "ha-card-border-color")  # siehe test_plus_edge_is_visible
         if (value := contrast(rgb(resolve(v, key)), where[area])) < GRAPHIC_MIN
     ]
     assert not bad, bad
@@ -241,12 +242,24 @@ def test_card_mod_only_in_plus(name: str) -> None:
 @pytest.mark.parametrize("mode", ["dark", "light"])
 @pytest.mark.parametrize("name", [n for n in NAMES if "Plus" in n])
 def test_plus_edge_is_visible(name: str, mode: str) -> None:
-    """Leuchtrand gegen die Seite; deutlich kräftiger als der normale Kartenrand."""
+    """Leuchtrand gegen die Seite, er ersetzt den normalen Kartenrand."""
     v = merged(name, mode)
     page = surfaces(v)["Seite"]
     r, g, b = rgb(v["primary-color"])
-    edge = over(f"rgba({r}, {g}, {b}, {v['nachtglas-edge']})", page)
+    edge = over(f"rgba({r}, {g}, {b}, {resolve(v, 'nachtglas-edge')})", page)
     assert contrast(edge, page) >= GRAPHIC_MIN
+
+
+@pytest.mark.parametrize("name", [n for n in NAMES if "Plus" in n])
+def test_plus_glow_is_made_of_variables(name: str) -> None:
+    """Der Leuchtrand kommt nur aus Variablen, nicht aus card-mod."""
+    dark, light = merged(name, "dark"), merged(name, "light")
+    for v in (dark, light):
+        assert resolve(v, "ha-card-border-color") == v["nachtglas-glow-edge"]
+        assert resolve(v, "ha-card-box-shadow") == v["nachtglas-glow-shadow"]
+        assert "inset" not in v["nachtglas-glow-shadow"]  # kein zweiter innerer Schein
+        assert "box-shadow" not in v["card-mod-card"]
+    assert float(resolve(light, "nachtglas-glow")) < float(resolve(dark, "nachtglas-glow"))
 
 
 def test_no_external_requests() -> None:
