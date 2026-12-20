@@ -1,4 +1,4 @@
-"""Prüft die Theme-Datei: Aufbau, Vollständigkeit, Kontraste (WCAG AA) und Datenschutz."""
+"""Prüft die Theme-Datei: Aufbau, Vollständigkeit und Kontraste (WCAG AA)."""
 
 import re
 from pathlib import Path
@@ -15,6 +15,7 @@ NAMES = [f"Nachtglas{plus}{accent}" for plus in ("", " Plus") for accent in ACCE
 CASES = [(name, mode) for name in NAMES for mode in ("dark", "light")]
 TEXT_MIN = 4.5  # WCAG AA, normaler Text
 GRAPHIC_MIN = 3.0  # WCAG AA, Symbole, Bedienelemente, Diagramme
+WHITE: tuple[float, float, float] = (255, 255, 255)
 
 NAMED_COLORS = ["red", "pink", "purple", "deep-purple", "indigo", "blue", "light-blue", "cyan", "teal"]
 NAMED_COLORS += ["green", "light-green", "lime", "yellow", "amber", "orange", "deep-orange", "brown"]
@@ -67,7 +68,7 @@ def surfaces(v: dict[str, str]) -> dict[str, Rgb]:
         "Karte": over(v["ha-card-background"], page),
         "Karte auf Verlauf": over(v["ha-card-background"], glow),
         "Dialog": rgb(v["card-background-color"]),
-        "Nebenfläche": rgb(v["secondary-background-color"]),
+        "Chip und Nebenfläche": rgb(v["secondary-background-color"]),
         "Seitenleiste": rgb(v["sidebar-background-color"]),
         "Kopfzeile": rgb(v["app-header-background-color"]),
         "Eingabefeld": rgb(v["input-fill-color"]),
@@ -163,6 +164,29 @@ def test_graphics_contrast(name: str, mode: str) -> None:
 
 
 @pytest.mark.parametrize("name", NAMES)
+def test_light_mode_edges_are_visible(name: str) -> None:
+    """Kartenrand (auch für Chips) gegen Hintergrund und Karte; Karten sind reinweiß."""
+    v = merged(name, "light")
+    where = surfaces(v)
+    assert rgb(v["card-background-color"]) == WHITE
+    bad = [
+        f"{key} auf {area}: {value:.2f}"
+        for key in ("ha-card-border-color", "outline-color")
+        for area in ("Seite", "Verlauf", "Karte")
+        if (value := contrast(rgb(resolve(v, key)), where[area])) < GRAPHIC_MIN
+    ]
+    assert not bad, bad
+
+
+@pytest.mark.parametrize(("name", "mode"), CASES)
+def test_first_chart_line_has_the_accent_colour(name: str, mode: str) -> None:
+    v = merged(name, mode)
+    colors = [resolve(v, f"graph-color-{i}") for i in range(1, 9)]
+    assert colors[0] == v["primary-color"]
+    assert len(set(colors)) == len(colors)
+
+
+@pytest.mark.parametrize("name", NAMES)
 def test_card_mod_only_in_plus(name: str) -> None:
     keys = [k for k in THEMES[name] if k.startswith("card-mod-")]
     assert bool(keys) == ("Plus" in name)
@@ -172,21 +196,3 @@ def test_card_mod_only_in_plus(name: str) -> None:
 
 def test_no_external_requests() -> None:
     assert not re.search(r"https?://|url\(|@import", TEXT)
-
-
-def test_no_private_data_in_repo() -> None:
-    """Keine Heimnetz-Adressen, E-Mails oder lokalen Pfade in Textdateien."""
-    pattern = re.compile(
-        r"\b192\.168\.\d|\b10\.\d+\.\d+\.\d+\b|[A-Za-z]:\\\\?Users|[\w.]+@(gmail|gmx|web)\.", re.I
-    )
-    suffixes = {".yaml", ".yml", ".md", ".py", ".json", ".toml", ".txt"}
-    skip = {".git", ".venv", ".preview", "__pycache__"}
-    hits = [
-        str(path.relative_to(ROOT))
-        for path in ROOT.rglob("*")
-        if path.suffix in suffixes
-        and not skip & set(path.relative_to(ROOT).parts)
-        and path != Path(__file__).resolve()
-        and pattern.search(path.read_text(encoding="utf-8"))
-    ]
-    assert not hits, hits

@@ -12,6 +12,7 @@
 #
 # To change an accent, edit only its two small blocks (…-dark / …-light).
 # Every other accent-dependent value refers to var(--primary-color).
+# The accent blocks also hold the status colours.
 
 Nachtglas:
   <<: &base
@@ -71,6 +72,8 @@ Nachtglas:
     ha-dialog-border-radius: "14px"
     ha-bottom-sheet-border-radius: "14px"
     ha-tooltip-border-radius: "6px"
+    # Edge for the pills of Bubble Card (optional third-party card, ignored otherwise)
+    bubble-border: "1px solid var(--ha-card-border-color)"
 
     # --- Header and sidebar
     app-header-border-bottom: "1px solid var(--divider-color)"
@@ -99,8 +102,8 @@ Nachtglas:
     state-active-color: "var(--primary-color)"
     state-light-active-color: "var(--primary-color)"
     state-switch-active-color: "var(--primary-color)"
-    state-cover-active-color: "var(--primary-color)"
     state-fan-active-color: "var(--primary-color)"
+    state-cover-active-color: "var(--primary-color)"
     state-vacuum-active-color: "var(--primary-color)"
     state-vacuum-error-color: "var(--error-color)"
     state-person-home-color: "var(--success-color)"
@@ -116,6 +119,7 @@ Nachtglas:
     state-sensor-battery-low-color: "var(--error-color)"
     state-icon-error-color: "var(--error-color)"
     state-unavailable-color: "var(--disabled-text-color)"
+    state-weather-rainy-color: "var(--nachtglas-accent-hover)"
 
     # --- Tables, inputs, dialogs
     table-header-background-color: "var(--secondary-background-color)"
@@ -183,10 +187,7 @@ Nachtglas:
           input-outlined-hover-border-color: "#9EC2D3"
           input-disabled-fill-color: "#081119"
           input-disabled-ink-color: "#6E8FA0"
-          # Status
-          success-color: "#3DDC97"
-          warning-color: "#FFB547"
-          error-color: "#FF7A6B"
+          # Status (success, warning and error live in the accent blocks, see there)
           info-color: "#7FB8D6"
           nachtglas-on-status: "#1A1204"
           state-icon-unavailable-color: "#6E8FA0"
@@ -196,11 +197,7 @@ Nachtglas:
           state-climate-heat-cool-color: "#FFB547"
           state-climate-auto-color: "#3DDC97"
           state-climate-dry-color: "#F2D06B"
-          # Charts
-          graph-color-1: "#3FD0FF"
-          graph-color-2: "#FFB547"
-          graph-color-3: "#7CF2C8"
-          graph-color-4: "#B9A6FF"
+          # Charts (1 to 4 live in the accent blocks: the first line has the accent colour)
           graph-color-5: "#FF7A6B"
           graph-color-6: "#3DDC97"
           graph-color-7: "#F28FD0"
@@ -239,21 +236,28 @@ Nachtglas:
           primary-color: "#3FD0FF"
           text-primary-color: "#04121A"
           nachtglas-accent-hover: "#9BE7FF"
+          success-color: "#3DDC97"
+          warning-color: "#FFB547"
+          error-color: "#FF7A6B"
+          graph-color-1: "var(--primary-color)"
+          graph-color-2: "#FFB547"
+          graph-color-3: "#7CF2C8"
+          graph-color-4: "#B9A6FF"
     light:
       <<:
         - &light
           # Surfaces
-          primary-background-color: "#EEF4F7"
-          secondary-background-color: "#E1EBF0"
+          primary-background-color: "#E6ECF0"
+          secondary-background-color: "#DEE7EC"
           card-background-color: "#FFFFFF"
           clear-background-color: "#FFFFFF"
-          lovelace-background: "radial-gradient(ellipse at 50% 0%, #FAFDFE 0%, #EEF4F7 62%) fixed"
-          ha-card-border-color: "#C6D7DF"
-          ha-card-box-shadow: "0 1px 2px rgba(11, 30, 42, 0.06)"
-          divider-color: "#D5E2E8"
-          outline-color: "#A9C0CB"
+          lovelace-background: "radial-gradient(ellipse at 50% 0%, #EDF2F5 0%, #E6ECF0 62%) fixed"
+          ha-card-border-color: "#6A8592"
+          ha-card-box-shadow: "0 1px 2px rgba(11, 30, 42, 0.10)"
+          divider-color: "#B9CAD3"
+          outline-color: "#6A8592"
           outline-hover-color: "#557888"
-          scrollbar-thumb-color: "#9CB5C1"
+          scrollbar-thumb-color: "#6A8592"
           sidebar-background-color: "#F8FBFC"
           app-header-background-color: "#F8FBFC"
           app-header-text-color: "#0B1E2A"
@@ -264,8 +268,8 @@ Nachtglas:
           ha-tooltip-text-color: "#EAF8FF"
           # Text
           primary-text-color: "#0B1E2A"
-          secondary-text-color: "#3F5F6F"
-          disabled-text-color: "#5B7685"
+          secondary-text-color: "#3A5766"
+          disabled-text-color: "#4F6B7A"
           light-primary-color: "#CFE3EC"
           text-light-primary-color: "#0B1E2A"
           disabled-color: "#A9C0CB"
@@ -284,39 +288,32 @@ Nachtglas:
           ha-color-text-primary: "#0B1E2A"
           ha-color-on-neutral-loud: "#FFFFFF"
           # Inputs
-          input-fill-color: "#EEF4F7"
+          input-fill-color: "#EDF2F5"
           input-ink-color: "#0B1E2A"
-          input-label-ink-color: "#3F5F6F"
+          input-label-ink-color: "#3A5766"
           input-idle-line-color: "#5B7685"
           input-hover-line-color: "#0B1E2A"
-          input-dropdown-icon-color: "#3F5F6F"
+          input-dropdown-icon-color: "#3A5766"
           input-outlined-idle-border-color: "#5B7685"
           input-outlined-hover-border-color: "#0B1E2A"
           input-disabled-fill-color: "#F5F8FA"
           input-disabled-ink-color: "#5B7685"
-          # Status
-          success-color: "#0B7548"
-          warning-color: "#8A5200"
-          error-color: "#BF3326"
+          # Status (success, warning and error live in the accent blocks, see there)
           info-color: "#2B6C8C"
           nachtglas-on-status: "#FFFFFF"
-          state-icon-unavailable-color: "#5B7685"
-          state-inactive-color: "#5B7685"
+          state-icon-unavailable-color: "#4F6B7A"
+          state-inactive-color: "#4F6B7A"
           state-climate-heat-color: "#C2500A"
           state-climate-cool-color: "#0B6FB8"
           state-climate-heat-cool-color: "#8A5200"
           state-climate-auto-color: "#0B7548"
           state-climate-dry-color: "#7A6200"
-          # Charts
-          graph-color-1: "#006E96"
-          graph-color-2: "#B86A00"
-          graph-color-3: "#0A8A72"
-          graph-color-4: "#6B4BC4"
+          # Charts (1 to 4 live in the accent blocks: the first line has the accent colour)
           graph-color-5: "#BF3326"
           graph-color-6: "#0B7548"
           graph-color-7: "#B03A86"
           graph-color-8: "#557888"
-          history-unknown-color: "#A9C0CB"
+          history-unknown-color: "#6A8592"
           # Named colours (entity icons, colour pickers)
           red-color: "#BF3326"
           pink-color: "#B03A86"
@@ -350,6 +347,13 @@ Nachtglas:
           primary-color: "#006A91"
           text-primary-color: "#FFFFFF"
           nachtglas-accent-hover: "#004F6D"
+          success-color: "#0A6F44"
+          warning-color: "#8A5200"
+          error-color: "#B93023"
+          graph-color-1: "var(--primary-color)"
+          graph-color-2: "#B86A00"
+          graph-color-3: "#0A8A72"
+          graph-color-4: "#6B4BC4"
 
 Nachtglas Mint:
   <<: *base
@@ -362,6 +366,13 @@ Nachtglas Mint:
           primary-color: "#7CF2C8"
           text-primary-color: "#04121A"
           nachtglas-accent-hover: "#B8F8E1"
+          success-color: "#3DDC97"
+          warning-color: "#FFB547"
+          error-color: "#FF7A6B"
+          graph-color-1: "var(--primary-color)"
+          graph-color-2: "#FFB547"
+          graph-color-3: "#3FD0FF"
+          graph-color-4: "#B9A6FF"
     light:
       <<:
         - *light
@@ -370,6 +381,13 @@ Nachtglas Mint:
           primary-color: "#0A6F5C"
           text-primary-color: "#FFFFFF"
           nachtglas-accent-hover: "#075345"
+          success-color: "#0A6F44"
+          warning-color: "#8A5200"
+          error-color: "#B93023"
+          graph-color-1: "var(--primary-color)"
+          graph-color-2: "#B86A00"
+          graph-color-3: "#006E96"
+          graph-color-4: "#6B4BC4"
 
 Nachtglas Orange:
   <<: *base
@@ -382,6 +400,13 @@ Nachtglas Orange:
           primary-color: "#FFB547"
           text-primary-color: "#1A1204"
           nachtglas-accent-hover: "#FFD08A"
+          success-color: "#3DDC97"
+          warning-color: "#FFB547"
+          error-color: "#FF7A6B"
+          graph-color-1: "var(--primary-color)"
+          graph-color-2: "#3FD0FF"
+          graph-color-3: "#7CF2C8"
+          graph-color-4: "#B9A6FF"
     light:
       <<:
         - *light
@@ -390,6 +415,13 @@ Nachtglas Orange:
           primary-color: "#944E00"
           text-primary-color: "#FFFFFF"
           nachtglas-accent-hover: "#703B00"
+          success-color: "#0A6F44"
+          warning-color: "#8A5200"
+          error-color: "#B93023"
+          graph-color-1: "var(--primary-color)"
+          graph-color-2: "#006E96"
+          graph-color-3: "#0A8A72"
+          graph-color-4: "#6B4BC4"
 
 Nachtglas Violet:
   <<: *base
@@ -402,6 +434,13 @@ Nachtglas Violet:
           primary-color: "#B9A6FF"
           text-primary-color: "#0E0820"
           nachtglas-accent-hover: "#DACFFF"
+          success-color: "#3DDC97"
+          warning-color: "#FFB547"
+          error-color: "#FF7A6B"
+          graph-color-1: "var(--primary-color)"
+          graph-color-2: "#FFB547"
+          graph-color-3: "#7CF2C8"
+          graph-color-4: "#3FD0FF"
     light:
       <<:
         - *light
@@ -410,6 +449,13 @@ Nachtglas Violet:
           primary-color: "#6444BD"
           text-primary-color: "#FFFFFF"
           nachtglas-accent-hover: "#4C3393"
+          success-color: "#0A6F44"
+          warning-color: "#8A5200"
+          error-color: "#B93023"
+          graph-color-1: "var(--primary-color)"
+          graph-color-2: "#B86A00"
+          graph-color-3: "#0A8A72"
+          graph-color-4: "#006E96"
 
 # ---------------------------------------------------------------------------------------------
 # Plus variants: the same colours plus glowing edges and glass. They need the optional card-mod
