@@ -237,25 +237,23 @@ def dashboard() -> dict[str, Any]:
         ),
     ]
     toggle, modes = {"type": "toggle"}, {"type": "climate-hvac-modes"}
+    wide = {"grid_options": {"columns": 12}}
+    alarm = ("alarm_control_panel.security", {"type": "alarm-modes"})
     templates = [
         grid(
             heading("Theme only", "mdi:palette"),
             tile("switch.decorative_lights", toggle, name="Decoration"),
             tile("switch.ac", toggle, name="AC"),
-            tile("climate.hvac", modes, name="Climate", grid_options={"columns": 12}),
+            tile("climate.hvac", modes, name="Climate", **wide),
+            tile(*alarm, name="Alarm", **wide),
             forecast_tile(),
         ),
         grid(
             heading("With card-mod snippet", "mdi:code-braces"),
             tile("switch.decorative_lights", toggle, name="Decoration", card_mod=snippet("toggle")),
             tile("switch.ac", toggle, name="AC", card_mod=snippet("toggle")),
-            tile(
-                "climate.hvac",
-                modes,
-                name="Climate",
-                grid_options={"columns": 12},
-                card_mod=snippet("modes"),
-            ),
+            tile("climate.hvac", modes, name="Climate", card_mod=snippet("modes"), **wide),
+            tile(*alarm, name="Alarm", card_mod=snippet("alarm"), **wide),
             forecast_tile(card_mod=snippet("weather")),
         ),
     ]
@@ -362,6 +360,9 @@ def main() -> None:
         seeded.touch()
     data = {"entity_id": "switch.ac"}
     ws.call("call_service", domain="switch", service="turn_on", service_data=data)
+    # Code der Demo-Integration von Home Assistant
+    data = {"entity_id": "alarm_control_panel.security", "code": "1234"}
+    ws.call("call_service", domain="alarm_control_panel", service="alarm_arm_home", service_data=data)
     ws.call("call_service", domain="frontend", service="reload_themes", service_data={})
     if not any(d["url_path"] == "demo-home" for d in ws.call("lovelace/dashboards/list")):
         ws.call("lovelace/dashboards/create", url_path="demo-home", title="Home", icon="mdi:home-heart")

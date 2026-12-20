@@ -36,10 +36,12 @@ Nachtglas ändert nur das Aussehen von Home Assistant. Es steuert keine Geräte 
 
 ## Vorlagen für einzelne Karten
 
-- **Wozu:** Teile einer Kachel ändern, die kein Theme erreicht: Knopf, Thermostat-Modus, Wetterlinien.
+- **Wozu:** Teile einer Kachel ändern, die kein Theme erreicht: Knopf, Modus von
+  Thermostat und Alarmanlage, Wetterlinien.
 - **Aufruf:** Karte bearbeiten, Code-Editor anzeigen, Inhalt aus `docs/card-mod/` unten anfügen.
 - **Beispiel:** `toggle.yaml` an einer Schalter-Kachel: getönter Knopf, Rand und Symbol im Akzent.
-- **Grenzen:** Braucht card-mod, gilt nur für die jeweilige Karte.
+- **Grenzen:** Braucht card-mod, gilt nur für die jeweilige Karte. Bei der Alarmanlage ist nur die Fläche
+  getönt, ohne Rand, weil Home Assistant die Knöpfe nach dem Scharfschalten neu erzeugt.
 - **Fehlerbilder:** Keine Wirkung: Einrückung prüfen, `card_mod:` muss ganz links stehen.
 
 ## Prüfungen

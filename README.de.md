@@ -80,18 +80,39 @@ Effekte fehlen. Unschärfe-Effekte können ältere Tablets bremsen. Nimm dort di
 
 ![Plus-Variante, dunkel](https://raw.githubusercontent.com/LufakoHA/nachtglas/main/docs/images/plus-dark.png)
 
-### Vorlagen für einzelne Karten
+### Vorlagen (card-mod)
 
-Manche Teile einer Kachel erreicht kein Theme. Mit card-mod kannst du sie je Karte anpassen: Karte
-bearbeiten, **Code-Editor anzeigen** und den Inhalt der Vorlage unten anfügen.
+Manche Teile einer Kachel erreicht kein Theme. Mit card-mod kannst du sie je Karte anpassen. Das geht mit
+allen Varianten, nicht nur mit Plus.
 
 | Vorlage | Wirkung |
 |---|---|
 | [toggle.yaml](https://github.com/LufakoHA/nachtglas/blob/main/docs/card-mod/toggle.yaml) | Eingeschalteter Knopf getönt, Rand und Symbol in der Akzentfarbe |
 | [modes.yaml](https://github.com/LufakoHA/nachtglas/blob/main/docs/card-mod/modes.yaml) | Gewählter Thermostat-Modus getönt statt weiß auf hell |
+| [alarm.yaml](https://github.com/LufakoHA/nachtglas/blob/main/docs/card-mod/alarm.yaml) | Gewählter Modus der Alarmanlage getönt, Symbol in der Textfarbe |
 | [weather.yaml](https://github.com/LufakoHA/nachtglas/blob/main/docs/card-mod/weather.yaml) | Kräftige Linie und Balken in der Wetter-Kachel |
 
-![Links nur das Theme, rechts mit Vorlage](https://raw.githubusercontent.com/LufakoHA/nachtglas/main/docs/images/snippets-light.png)
+So fügst du eine Vorlage ein:
+
+1. Die Vorlage über die Tabelle öffnen und den ganzen Inhalt kopieren.
+2. Das Dashboard bearbeiten (Stift oben rechts) und bei der Karte auf **Bearbeiten** klicken.
+3. Unten im Fenster **Code-Editor anzeigen** wählen.
+4. Den Inhalt unter der letzten Zeile anfügen. `card_mod:` muss ganz links stehen.
+5. Speichern. Wirkt die Vorlage nicht sofort, die Seite neu laden.
+
+Hat die Karte schon einen Eintrag `card_mod:`, darf kein zweiter dazu. Steht dort `style: |` mit eigenem CSS,
+rückst du dieses CSS unter `style:` in einen Eintrag `.: |` ein und setzt die Zeilen der Vorlage daneben.
+
+Vorher (links) und nachher (rechts):
+
+| Dunkel | Hell |
+|---|---|
+| ![Links nur das Theme, rechts mit Vorlage, dunkel](https://raw.githubusercontent.com/LufakoHA/nachtglas/main/docs/images/snippets-dark.png) | ![Links nur das Theme, rechts mit Vorlage, hell](https://raw.githubusercontent.com/LufakoHA/nachtglas/main/docs/images/snippets-light.png) |
+
+**Warum macht Plus das nicht von selbst?** Das Theme bräuchte dafür Schlüssel wie `card-mod-card-yaml`.
+Mit card-mod 4.2.1 und aktuellem Home Assistant (getestet: 2026.12) schalten sie alle card-mod-Stile der
+Seite ab, auch deine eigenen. Siehe
+[card-mod-Issue 617](https://github.com/thomasloven/lovelace-card-mod/issues/617).
 
 ## Weitere Bildschirmfotos
 
@@ -121,12 +142,13 @@ du seine zwei Blöcke, zum Beispiel `&blue-dark` und `&blue-light`. Ein HACS-Upd
 
 - **Weißes Symbol auf gewählten Knöpfen:** Home Assistant gibt es fest vor. Umschalter nutzen deshalb
   einen dunkleren Ton des Akzents, auf dem es lesbar bleibt. Modus-Knöpfe von Thermostat und Alarmanlage
-  bleiben im dunklen Modus hell. Dafür gibt es beim Thermostat die Vorlage `modes.yaml`.
+  bleiben im dunklen Modus hell. Abhilfe: die Vorlagen `modes.yaml` und `alarm.yaml`.
 - **Wetter-Kachel:** Die Temperaturlinie hat feste Farben von Home Assistant, die Niederschlagsbalken
   sind fest auf 40 % Deckkraft gestellt. Abhilfe: die Vorlage `weather.yaml`.
 - **Medienkarten** übernehmen ihre Farbe aus dem Cover. Nur Plus mit card-mod ändert das.
 - **Farbige Lampen** zeigen ihre echte Farbe statt des Akzents.
-- **Dialoge am Handy** gleiten von unten herein und haben keinen Rand.
+- **Dialoge am Handy** gleiten von unten herein. Der feine Rand läuft dort nur oben zwischen den runden Ecken.
+- **Die Hausschriften** erscheinen nur, wenn sie auf dem Gerät installiert sind, siehe [Schriften](#schriften).
 
 ## Lizenz
 

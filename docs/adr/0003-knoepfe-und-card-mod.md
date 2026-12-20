@@ -14,10 +14,15 @@ fremde (card-mod-Issue 617).
 
 ## Entscheidung
 
+Am 20.12.2026 bestätigt: Variante B (dunklerer Ton) überall, Variante C (getönte Fläche) nur als Vorlage je
+Karte.
+
 - Alle Varianten, auch Plus: Umschalter nutzen `nachtglas-button`, einen dunkleren Akzentton. Das weiße
   Symbol hat darauf mindestens 4,5:1, der Ton selbst mindestens 3:1 auf der Karte.
 - Plus nutzt nur `card-mod-card` mit einfachem CSS. Ein Test verbietet `…-yaml`-Schlüssel.
 - Die getönte Fläche gibt es als Vorlage je Karte in `docs/card-mod/`. Dort funktioniert der Zugriff.
+- Die Vorlage für die Alarmanlage setzt nur Variablen eine Ebene über den Knöpfen. Home Assistant erzeugt
+  die Knöpfe nach dem Scharfschalten neu, ein Stil direkt darin ginge verloren.
 
 ## Folgen
 

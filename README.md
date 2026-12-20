@@ -78,18 +78,39 @@ missing. Blur effects can slow down older tablets. Use the normal variants there
 
 ![Plus variant, dark](https://raw.githubusercontent.com/LufakoHA/nachtglas/main/docs/images/plus-dark.png)
 
-### Snippets for single cards
+### Snippets (card-mod)
 
-No theme can reach some parts of a tile. With card-mod you can change them per card: edit the card,
-choose **Show code editor** and add the content of the snippet at the end.
+No theme can reach some parts of a tile. With card-mod you can change them per card. This works with every
+variant, not only with Plus.
 
 | Snippet | Effect |
 |---|---|
 | [toggle.yaml](https://github.com/LufakoHA/nachtglas/blob/main/docs/card-mod/toggle.yaml) | Active button tinted, edge and icon in the accent colour |
 | [modes.yaml](https://github.com/LufakoHA/nachtglas/blob/main/docs/card-mod/modes.yaml) | Selected thermostat mode tinted instead of white on a bright colour |
+| [alarm.yaml](https://github.com/LufakoHA/nachtglas/blob/main/docs/card-mod/alarm.yaml) | Selected alarm mode tinted, icon in the text colour |
 | [weather.yaml](https://github.com/LufakoHA/nachtglas/blob/main/docs/card-mod/weather.yaml) | Strong line and bars in the weather tile |
 
-![Left: theme only, right: with snippet](https://raw.githubusercontent.com/LufakoHA/nachtglas/main/docs/images/snippets-light.png)
+How to add a snippet:
+
+1. Open the snippet from the table and copy all of it.
+2. Edit the dashboard (pencil, top right) and choose **Edit** on the card.
+3. Select **Show code editor** at the bottom of the window.
+4. Paste the snippet below the last line. `card_mod:` must start at the very left.
+5. Save. If nothing changes, reload the page.
+
+If the card already has a `card_mod:` entry, do not add a second one. If it contains `style: |` with your own
+CSS, move that CSS into an entry `.: |` below `style:` and put the lines of the snippet next to it.
+
+Before (left) and after (right):
+
+| Dark | Light |
+|---|---|
+| ![Left: theme only, right: with snippet, dark](https://raw.githubusercontent.com/LufakoHA/nachtglas/main/docs/images/snippets-dark.png) | ![Left: theme only, right: with snippet, light](https://raw.githubusercontent.com/LufakoHA/nachtglas/main/docs/images/snippets-light.png) |
+
+**Why does Plus not do this by itself?** The theme would need keys such as `card-mod-card-yaml`. With
+card-mod 4.2.1 and current Home Assistant (tested: 2026.12) they switch off every card-mod style on the page,
+including your own. See
+[card-mod issue 617](https://github.com/thomasloven/lovelace-card-mod/issues/617).
 
 ## More screenshots
 
@@ -119,12 +140,14 @@ renamed copy of the file and of the themes in it.
 
 - **White icon on selected buttons:** Home Assistant fixes this colour. Toggles therefore use a darker tone
   of the accent that keeps the icon readable. Mode buttons of thermostats and alarm panels stay bright in
-  dark mode. For thermostats, use the snippet `modes.yaml`.
+  dark mode. The snippets `modes.yaml` and `alarm.yaml` change that.
 - **Weather tile:** the temperature line has fixed Home Assistant colours, and the precipitation bars are
   fixed at 40 % opacity. The snippet `weather.yaml` changes both.
 - **Media cards** take their colour from the cover art. Only Plus with card-mod changes that.
 - **Coloured lights** show their real colour instead of the accent.
-- **Dialogs on phones** slide in from the bottom and have no edge.
+- **Dialogs on phones** slide in from the bottom. Their fine edge runs only along the top, between the round
+  corners.
+- **The theme fonts** only appear if they are installed on the device, see [Fonts](#fonts).
 
 ## License
 

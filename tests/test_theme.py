@@ -251,3 +251,35 @@ def test_plus_edge_is_visible(name: str, mode: str) -> None:
 
 def test_no_external_requests() -> None:
     assert not re.search(r"https?://|url\(|@import", TEXT)
+
+
+def test_phone_sheet_edge_ends_at_the_round_corners() -> None:
+    """Der Rahmen am Handy ist eckig: Die Linie muss vor den runden Ecken enden."""
+    theme = THEMES["Nachtglas"]
+    radius = int(theme["ha-border-radius-2xl"].removesuffix("px"))
+    assert theme["ha-border-radius-2xl"] == theme["ha-dialog-border-radius"]
+    assert theme["wa-shadow-l"].startswith(f"0 -{radius + 1}px 0 -{radius}px var(--outline-color)")
+
+
+def styles(node: dict | str) -> list[str]:
+    return [node] if isinstance(node, str) else [css for part in node.values() for css in styles(part)]
+
+
+SNIPPETS = sorted((Path(__file__).parent.parent / "docs" / "card-mod").glob("*.yaml"))
+
+
+@pytest.mark.parametrize("path", SNIPPETS, ids=lambda p: p.stem)
+def test_snippet_is_complete_and_documented(path: Path) -> None:
+    snippet = yaml.safe_load(path.read_text(encoding="utf-8"))
+    assert set(snippet) == {"card_mod"}
+    assert styles(snippet["card_mod"]["style"])
+    assert all(css.count("{") == css.count("}") > 0 for css in styles(snippet["card_mod"]["style"]))
+    for readme in ("README.md", "README.de.md"):
+        assert f"docs/card-mod/{path.name})" in (path.parents[2] / readme).read_text(encoding="utf-8")
+
+
+def test_alarm_snippet_survives_rebuilt_buttons() -> None:
+    """HA erzeugt die Knöpfe nach dem Scharfschalten neu, Stile in ihnen gingen verloren."""
+    path = next(p for p in SNIPPETS if p.stem == "alarm")
+    selectors = yaml.safe_load(path.read_text(encoding="utf-8"))["card_mod"]["style"]
+    assert all("ha-control-select $" not in selector for selector in selectors)
