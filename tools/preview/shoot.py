@@ -9,12 +9,14 @@ import argparse
 import json
 import math
 import secrets
+import time
 import urllib.parse
 import urllib.request
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
+import yaml
 from playwright.sync_api import Browser, Page, sync_playwright
 from websockets.sync.client import connect
 
@@ -131,6 +133,12 @@ def seed_energy(ws: Socket) -> None:
         ws.call("energy/save_prefs", energy_sources=[grid_old, solar, battery, gas, water])
 
 
+def snippet(name: str) -> dict[str, Any]:
+    """Die Vorlagen aus der Anleitung, damit genau das geprüft wird, was Nutzer kopieren."""
+    text = (ROOT / "docs" / "card-mod" / f"{name}.yaml").read_text(encoding="utf-8")
+    return yaml.safe_load(text)["card_mod"]
+
+
 def dashboard() -> dict[str, Any]:
     def tile(entity: str, *features: dict[str, Any], **extra: Any) -> dict[str, Any]:
         return {"type": "tile", "entity": entity, "features": list(features), **extra}
@@ -140,6 +148,11 @@ def dashboard() -> dict[str, Any]:
 
     def grid(*cards: dict[str, Any]) -> dict[str, Any]:
         return {"type": "grid", "cards": list(cards)}
+
+    def forecast_tile(**extra: Any) -> dict[str, Any]:
+        kinds = ("temperature-forecast", "precipitation-forecast")
+        features = [{"type": kind, "forecast_type": "hourly"} for kind in kinds]
+        return tile("weather.demo_weather_north", *features, name="Next hours", **extra)
 
     badges = ["sensor.outside_temperature", "sensor.outside_humidity", "alarm_control_panel.security"]
     stats = [f"preview:{x}" for x in ("living_room", "bedroom", "outside")]
@@ -153,6 +166,7 @@ def dashboard() -> dict[str, Any]:
             heading("Security", "mdi:shield-home"),
             tile("lock.front_door", name="Front door"),
             tile("lock.kitchen_door", name="Kitchen door"),
+            tile("switch.ac", {"type": "toggle"}, name="AC"),
             tile("cover.living_room_window", {"type": "cover-open-close"}, name="Blinds"),
             tile("binary_sensor.basement_floor_wet", name="Basement"),
         ),
@@ -197,6 +211,8 @@ def dashboard() -> dict[str, Any]:
             {"type": "button", "entity": "switch.ac", "name": "AC"},
         ),
         grid(
+            heading("Weather", "mdi:weather-partly-cloudy"),
+            forecast_tile(),
             heading("History", "mdi:history"),
             {
                 "type": "history-graph",
@@ -220,11 +236,35 @@ def dashboard() -> dict[str, Any]:
             {"type": "todo-list", "entity": "todo.shopping_list"},
         ),
     ]
+    toggle, modes = {"type": "toggle"}, {"type": "climate-hvac-modes"}
+    templates = [
+        grid(
+            heading("Theme only", "mdi:palette"),
+            tile("switch.decorative_lights", toggle, name="Decoration"),
+            tile("switch.ac", toggle, name="AC"),
+            tile("climate.hvac", modes, name="Climate", grid_options={"columns": 12}),
+            forecast_tile(),
+        ),
+        grid(
+            heading("With card-mod snippet", "mdi:code-braces"),
+            tile("switch.decorative_lights", toggle, name="Decoration", card_mod=snippet("toggle")),
+            tile("switch.ac", toggle, name="AC", card_mod=snippet("toggle")),
+            tile(
+                "climate.hvac",
+                modes,
+                name="Climate",
+                grid_options={"columns": 12},
+                card_mod=snippet("modes"),
+            ),
+            forecast_tile(card_mod=snippet("weather")),
+        ),
+    ]
     view = {"type": "sections", "max_columns": 3}
     return {
         "views": [
             view | {"title": "Home", "path": "home", "badges": badges, "sections": home},
             view | {"title": "More", "path": "more", "sections": more},
+            view | {"title": "Snippets", "path": "snippets", "sections": templates, "subview": True},
         ]
     }
 
@@ -242,25 +282,6 @@ READY_JS = """() => {
   window.__same = cards > 3 && !busy && key === window.__key ? (window.__same || 0) + 1 : 0;
   window.__key = key;
   return window.__same >= 4;
-}"""
-
-# Ersatz für card-mod: dessen Karten-Stil wird wie im Original neben jede ha-card gesetzt.
-PLUS_JS = """() => {
-  const name = document.documentElement.style.getPropertyValue('--card-mod-theme');
-  const css = document.querySelector('home-assistant').hass.themes.themes[name]?.['card-mod-card'];
-  if (!css) return 0;
-  let n = 0;
-  const walk = (root) => root.querySelectorAll('*').forEach((el) => {
-    if (el.localName === 'ha-card') {
-      const style = document.createElement('style');
-      style.textContent = css;
-      el.parentNode.insertBefore(style, el);
-      n += 1;
-    }
-    if (el.shadowRoot) walk(el.shadowRoot);
-  });
-  walk(document);
-  return n;
 }"""
 
 
@@ -297,8 +318,8 @@ class Camera:
         return page
 
     def save(self, page: Page, name: str) -> None:
-        if page.evaluate(PLUS_JS):
-            page.wait_for_timeout(500)
+        if name.startswith(("plus", "snippets")):
+            page.wait_for_timeout(4000)  # card-mod setzt seine Stile verzögert und mit Übergang
         page.screenshot(path=self.out / f"{name}.png")
         page.context.close()
         print(name)
@@ -329,6 +350,8 @@ def main() -> None:
     args.out.mkdir(parents=True, exist_ok=True)
     tokens = login(args.work)
     ws = Socket(tokens["access_token"])
+    while ws.call("get_config")["state"] != "RUNNING":
+        time.sleep(1)
     seeded = args.work / "seeded"
     if not seeded.exists():
         seed_statistics(ws)
@@ -354,6 +377,7 @@ def main() -> None:
             cam.view(f"phone-{mode}", "Nachtglas", dark, "/demo-home/home", phone=True)
             cam.dialog(f"dialog-{mode}", dark, "light.ceiling_lights")
             cam.view(f"plus-{mode}", "Nachtglas Plus", dark, "/demo-home/home")
+            cam.view(f"snippets-{mode}", "Nachtglas Plus", dark, "/demo-home/snippets")
         cam.dialog("phone-dialog-dark", True, "climate.hvac", phone=True)
         for accent in ("Mint", "Orange", "Violet"):
             cam.view(f"accent-{accent.lower()}", f"Nachtglas {accent}", True, "/demo-home/home")
