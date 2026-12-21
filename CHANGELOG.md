@@ -4,6 +4,10 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 [Semantic Versioning](https://semver.org/): major = theme renamed or removed, minor = new variant or
 visible redesign, patch = colour or contrast fix.
 
+## [1.0.1] - 2026-12-21
+
+Maintenance: project rules, no changes to the theme.
+
 ## [1.0.0] - 2026-12-20
 
 First release. Requires Home Assistant 2026.5, tested with Home Assistant 2026.12.
